@@ -1,3 +1,5 @@
+const { isValidIpv4 } = require('./common.validator');
+
 const ATTACK_TYPES = ['Brute Force', 'SQL Injection', 'Suspicious Login'];
 const SEVERITIES = ['low', 'medium', 'high', 'critical'];
 const STATUSES = ['open', 'investigating', 'resolved'];
@@ -6,13 +8,6 @@ const ALLOWED_TRANSITIONS = {
   open: 'investigating',
   investigating: 'resolved',
 };
-
-const IPV4_REGEX =
-  /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
-
-function isValidIpv4(ip) {
-  return typeof ip === 'string' && IPV4_REGEX.test(ip.trim());
-}
 
 function validateAlertPayload(body, { requireStatus = false } = {}) {
   const errors = [];
