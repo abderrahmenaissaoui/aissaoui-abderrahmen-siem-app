@@ -1,0 +1,17 @@
+@'
+# DECISIONS (append only, newest at the bottom)
+
+| # | Decision | Why |
+|---|---|---|
+| 1 | Rules live in one file, AGENTS.md | Read by both Antigravity and Copilot, so switching tool needs no rewrite |
+| 2 | Project state lives in docs/HANDOFF.md, not in chat | Chat memory does not transfer between tools; files do |
+| 3 | HANDOFF.md is updated after every step | The quota can end without warning |
+| 4 | I commit, the AI never does | Real checkpoints, my own history, and I review everything |
+| 5 | AI works in plan mode, one small step at a time | Saves quota and I understand each change (needed for the defense) |
+| 6 | Backend: Node + Express + Swagger | Same language as Angular, simple to put in Docker |
+| 7 | UI with Angular Material and a global theme | Official Angular library, consistent professional look without building everything from scratch |
+| 8 | Course summaries and a learning log live in the repo (docs/course, docs/LEARNING-LOG.md) | The AI reads the course as its reference and documents each concept in simple words, so I can defend every part |
+| 9 | Follow the course conventions: --type=component, I-prefix interfaces, prefix "siem" | The professor grades on the course, so the code matches what he taught |
+| 10 | Templates use @if/@for, and the learning log also shows *ngIf/*ngFor | The assignment accepts both, and the exam may use the old syntax |
+| 11 | Lesson summaries in docs/course/lessons, same format as the outline | Study material for me, and a reference for the AI |
+'@ | Set-Content docs\DECISIONS.md -Encoding utf8
