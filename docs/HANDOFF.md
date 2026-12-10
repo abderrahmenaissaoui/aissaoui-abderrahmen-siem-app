@@ -1,10 +1,10 @@
 # HANDOFF - read this first
 Updated: 2026-12-10, Antigravity
-Branch: US03 (create feature/US-004-log-entries-api before committing)
-Last commit: 47ac508 alerts api
+Branch: US04 (create feature/US-005-detection-engine before committing)
+Last commit: 5d931b7 Log entries API
 
 ## Current story
-US-005 - Detection engine (status: not started)
+US-006 - Statistics endpoint (status: not started)
 
 ## Task checklist
 - (empty: copy the tasks of the approved plan here and tick them as they are verified)
@@ -15,9 +15,10 @@ US-005 - Detection engine (status: not started)
 - US-002 - Backend skeleton with Swagger
 - US-003 - Alerts API
 - US-004 - Log entries API
+- US-005 - Detection engine
 
 ## Next story after the current one
-US-006 - Statistics endpoint
+US-007 - Application shell
 
 ## How to run
 - Frontend: cd frontend, npm install, npm start (http://localhost:4200)
