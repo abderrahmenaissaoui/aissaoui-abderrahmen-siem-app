@@ -3,7 +3,7 @@ Senior Angular developer helping an absolute beginner student. Explain simply, a
 
 # Project
 Mini SIEM (simplified): web app to record suspicious security events and track alerts until resolved.
-Assignment: docs/consignes.md. Current state: docs/HANDOFF.md (read it first).
+Assignment: docs/consignes.md. Current state: docs/HANDOFF.md (read it first). Work list: docs/BACKLOG.md.
 Course: docs/course/structure.md (outline, lesson index, English/French glossary) and docs/course/lessons/ (one summary per video).
 
 # Stack and layout
@@ -12,15 +12,16 @@ Course: docs/course/structure.md (outline, lesson index, English/French glossary
 - Root: docker-compose.yml (one command: docker compose up --build), .env.example (no secrets)
 - Entities with full CRUD: Alert, LogEntry. User (roles analyst, admin) for login.
 
-# Workflow (always follow)
-1. Read docs/HANDOFF.md. Then read ONLY the lesson files that relate to the current step, not all of them.
-2. Propose a short plan and WAIT for my approval. The plan must name the course concepts and the lesson files it relies on.
-3. Do ONE small step only.
-4. Verify (build or test) and report the result.
-5. Explain each file you created or changed in 3 simple sentences.
-6. Use the learning-log skill to document every course concept used in this step.
-7. Use the handoff skill to update docs/HANDOFF.md after EVERY completed step, because my quota can run out without warning.
-8. Tell me to commit. Never run git commit or git push. Read-only git commands (status, log, diff) are fine.
+# Workflow: one user story at a time
+The unit of work is one user story from docs/BACKLOG.md: the "Current story" in docs/HANDOFF.md.
+1. Read docs/HANDOFF.md, then the story in docs/BACKLOG.md, then ONLY the lesson files it lists. Tell me the branch to create (feature/US-0xx-short-name).
+2. If the story needs a lesson marked PENDING, stop and ask me what to do.
+3. Propose a plan for the WHOLE story: an ordered task list (each task small enough to verify), the files you will touch, the course concepts used. WAIT for my approval.
+4. Execute task by task. After each task: verify (build or test), tick it in the Task checklist of docs/HANDOFF.md using the handoff skill, and tell me it is a good moment to commit.
+5. When every acceptance criterion and the Definition of Done are met: explain each new or changed file in 3 simple sentences, use the learning-log skill, close the story with the handoff skill (move it to Stories done, set the next story as current), then tell me to commit and open the pull request.
+6. Never start the next story without my approval.
+7. If I say "handoff", or my quota is nearly used, update docs/HANDOFF.md immediately with the exact state of the task in progress.
+8. Never run git commit or git push. Read-only git commands (status, log, diff) are fine.
 
 # Course rules (the exam and the defense follow the course)
 - The course is the source of truth for names and explanations. If your habits conflict with docs/course, follow the course and tell me.
