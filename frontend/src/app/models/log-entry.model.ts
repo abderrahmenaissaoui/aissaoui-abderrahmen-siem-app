@@ -1,6 +1,6 @@
 export type LogAction = 'LOGIN_SUCCESS' | 'LOGIN_FAILED' | 'REQUEST';
 
-export interface LogEntry {
+export interface ILogEntry {
   timestamp: string;
   action: LogAction;
   ip: string;
