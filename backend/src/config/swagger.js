@@ -16,7 +16,10 @@ const options = {
       },
     ],
   },
-  apis: [path.join(__dirname, '..', 'app.js'), path.join(__dirname, '..', 'routes', '*.js')],
+  apis: [
+    path.join(__dirname, '..', 'app.js').replace(/\\/g, '/'),
+    path.join(__dirname, '..', 'routes', '*.js').replace(/\\/g, '/'),
+  ],
 };
 
 const swaggerSpec = swaggerJsdoc(options);

@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./config/swagger');
+const alertsRoutes = require('./routes/alerts.routes');
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+app.use('/api/alerts', alertsRoutes);
 app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 module.exports = app;
