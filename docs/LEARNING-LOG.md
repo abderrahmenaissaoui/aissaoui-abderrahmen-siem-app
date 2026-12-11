@@ -151,3 +151,31 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: Same `@Pipe` class, declared in an `NgModule` instead of imported in a standalone component.
 - Common mistake: Forgetting to add the pipe class to the standalone component's `imports` array.
 - Exam question: What method must a custom pipe class implement? -> `transform(value, ...args)`.
+
+
+## Route parameters (ActivatedRoute) / paramètres de route (not in the course)
+- Where: frontend/src/app/pages/alert-detail/alert-detail.component.ts, frontend/src/app/app.routes.ts
+- In one sentence: A route parameter like `:id` captures a variable part of the URL so one page component can load different records.
+- Real-life comparison: Like a hotel room number on the door (`alerts/5` vs `alerts/12`): same room layout, different guest inside.
+- How it works here: `app.routes.ts` defines `alerts/:id`, and `AlertDetailComponent` reads `this.route.snapshot.paramMap.get('id')`.
+- Old-style equivalent: none (same `ActivatedRoute` in Angular 16 and 22).
+- Common mistake: Forgetting `Number(...)` when the backend expects a numeric ID, or putting `alerts/:id` before `alerts/new`.
+- Exam question: How do you read the `:id` parameter from the current URL in a component? -> Inject `ActivatedRoute` and read `paramMap.get('id')`.
+
+## Reactive Forms & Validators / formulaires réactifs (not in the course)
+- Where: frontend/src/app/pages/alert-detail/alert-detail.component.ts, frontend/src/app/pages/alert-detail/alert-detail.component.html
+- In one sentence: Reactive forms define form fields and validation rules in TypeScript (`FormBuilder`, `Validators`) and bind them to `<form [formGroup]="...">`.
+- Real-life comparison: Like a paper form where each box already has rules printed on it ("required", "at least 3 letters") before you hand it in.
+- How it works here: `noteForm` requires a `note` with `Validators.required` and `Validators.minLength(3)` and disables Submit while invalid.
+- Old-style equivalent: Template-driven forms with `[(ngModel)]` and `required` HTML attributes.
+- Common mistake: Forgetting to import `ReactiveFormsModule`, or forgetting `formControlName="..."` on the input.
+- Exam question: Which module must a standalone component import to use `[formGroup]`? -> `ReactiveFormsModule`.
+
+## Material Dialog (MatDialog) / boîte de dialogue (not in the course)
+- Where: frontend/src/app/components/confirm-dialog/confirm-dialog.component.ts, frontend/src/app/pages/alert-detail/alert-detail.component.ts
+- In one sentence: `MatDialog` opens a modal popup component (such as a delete confirmation) and returns the user's choice when closed.
+- Real-life comparison: Like a "Are you sure?" pop-up before deleting a file on your computer.
+- How it works here: `AlertDetailComponent` calls `dialog.open(ConfirmDialogComponent, { data })` and only deletes if `afterClosed()` emits `true`.
+- Old-style equivalent: Browser `window.confirm()`, which cannot be styled to match Material.
+- Common mistake: Forgetting to pass `MAT_DIALOG_DATA` and `MatDialogRef` mocks in the dialog component's unit test.
+- Exam question: How do you pass data into a `MatDialog` component? -> Pass `{ data: ... }` to `dialog.open(...)` and inject `MAT_DIALOG_DATA`.
