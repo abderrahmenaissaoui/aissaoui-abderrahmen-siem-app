@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { Dashboard } from './pages/dashboard/dashboard';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'dashboard', pathMatch: 'full'},
-    { path: 'dashboard', component: Dashboard }
+    { path: 'dashboard', component: DashboardComponent }
 ];

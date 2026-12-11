@@ -14,4 +14,6 @@
 | 9 | Follow the course conventions: --type=component, I-prefix interfaces, prefix "siem" | The professor grades on the course, so the code matches what he taught |
 | 10 | Templates use @if/@for, and the learning log also shows *ngIf/*ngFor | The assignment accepts both, and the exam may use the old syntax |
 | 11 | Lesson summaries in docs/course/lessons, same format as the outline | Study material for me, and a reference for the AI |
+| 12 | OpenAPI docs with `swagger-jsdoc` + `swagger-ui-express` (2026-12-10) | JSDoc `@openapi` comments sit right above each Express route, so docs stay in sync with the code |
+| 13 | Request validation with plain JS helper functions in `src/validators/` (2026-12-10) | Clear 400 error messages with zero extra library magic, easy to read and explain in the defense |
 '@ | Set-Content docs\DECISIONS.md -Encoding utf8
