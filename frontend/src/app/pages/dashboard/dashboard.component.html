@@ -1,3 +1,127 @@
-<h2>Dashboard</h2>
-<p>Alert #{{ sampleAlert.id }}: {{ sampleAlert.attackType }} ({{ sampleAlert.severity }}) - {{ sampleAlert.status }}</p>
-<p>Log: {{ logLine.action }} by {{ logLine.username }} from {{ logLine.ip }}</p>
+<section class="dashboard-page">
+  <header class="page-header">
+    <div>
+      <h2>Security Dashboard</h2>
+      <p class="subtitle">Real-time overview derived from active SIEM alerts.</p>
+    </div>
+    <a mat-stroked-button color="primary" routerLink="/analyzer">
+      <mat-icon aria-hidden="true">manage_search</mat-icon>
+      Run Log Analyzer
+    </a>
+  </header>
+
+  @if (alertService.loading()) {
+    <div class="state-box">
+      <mat-spinner diameter="36" />
+      <p>Loading dashboard...</p>
+    </div>
+  } @else if (alertService.error()) {
+    <div class="state-box error-box">
+      <p>{{ alertService.error() }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="alertService.loadAlerts()">
+        Retry
+      </button>
+    </div>
+  } @else {
+    <div class="kpi-grid">
+      <mat-card appearance="outlined" class="kpi-card">
+        <mat-card-content>
+          <div class="kpi-label">Total Alerts</div>
+          <div class="kpi-value">{{ totalAlerts() }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="kpi-card">
+        <mat-card-content>
+          <div class="kpi-label">Open Alerts</div>
+          <div class="kpi-value kpi-open">{{ openAlerts() }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="kpi-card">
+        <mat-card-content>
+          <div class="kpi-label">Critical Alerts</div>
+          <div class="kpi-value kpi-critical">{{ criticalAlerts() }}</div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="panels-grid">
+      <mat-card appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Alerts by Severity</mat-card-title>
+          <mat-card-subtitle>Click a row to filter recent alerts</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content class="bars-list">
+          @for (bar of severityBars(); track bar.level) {
+            <button
+              type="button"
+              class="bar-row"
+              [class.selected]="selectedSeverity() === bar.level"
+              (click)="toggleSeverity(bar.level)"
+            >
+              <span class="bar-label">{{ bar.level | severityLabel }}</span>
+              <span class="bar-track">
+                <span class="bar-fill" [class]="'bar-' + bar.level" [style.width.%]="bar.percent"></span>
+              </span>
+              <span class="bar-count">{{ bar.count }}</span>
+            </button>
+          }
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Top 5 Attacking IPs</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @if (topIps().length === 0) {
+            <p class="muted">No attacking IPs recorded yet.</p>
+          } @else {
+            <mat-list>
+              @for (item of topIps(); track item.ip) {
+                <mat-list-item>
+                  <mat-icon matListItemIcon aria-hidden="true">lan</mat-icon>
+                  <span matListItemTitle>{{ item.ip }}</span>
+                  <span matListItemMeta>{{ item.count }} alert(s)</span>
+                </mat-list-item>
+              }
+            </mat-list>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>
+          5 Most Recent Alerts
+          @if (selectedSeverity(); as sev) {
+            ({{ sev | severityLabel }})
+          }
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @if (recentAlerts().length === 0) {
+          <p class="muted">No alerts to display.</p>
+        } @else {
+          <mat-list>
+            @for (alert of recentAlerts(); track alert.id) {
+              <mat-list-item>
+                <span matListItemTitle>
+                  <a class="alert-link" [routerLink]="['/alerts', alert.id]">
+                    #{{ alert.id }} — {{ alert.attackType }} ({{ alert.ip }})
+                  </a>
+                </span>
+                <span matListItemLine>
+                  {{ alert.severity | severityLabel }} · {{ alert.status }} ·
+                  {{ alert.timestamp | date: 'short' }}
+                </span>
+              </mat-list-item>
+            }
+          </mat-list>
+        }
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

@@ -13,6 +13,17 @@
           <span matListItemTitle>{{ link.label }}</span>
         </a>
       }
+      @if (authService.isAdmin()) {
+        <a
+          mat-list-item
+          routerLink="/admin/users"
+          routerLinkActive="active-link"
+          (click)="sidenav.close()"
+        >
+          <mat-icon matListItemIcon aria-hidden="true">group</mat-icon>
+          <span matListItemTitle>Users</span>
+        </a>
+      }
     </mat-nav-list>
   </mat-sidenav>
 
@@ -31,15 +42,28 @@
 
       <nav class="desktop-nav" aria-label="Main navigation">
         @for (link of navLinks; track link.path) {
-          <a
-            mat-button
-            [routerLink]="link.path"
-            routerLinkActive="active-link"
-          >
+          <a mat-button [routerLink]="link.path" routerLinkActive="active-link">
             {{ link.label }}
           </a>
         }
+        @if (authService.isAdmin()) {
+          <a mat-button routerLink="/admin/users" routerLinkActive="active-link">
+            Users
+          </a>
+        }
       </nav>
+
+      <span class="toolbar-spacer"></span>
+
+      @if (authService.currentUser(); as user) {
+        <span class="user-badge">{{ user.username }} ({{ user.role }})</span>
+        <button mat-button type="button" (click)="authService.logout()">
+          <mat-icon aria-hidden="true">logout</mat-icon>
+          Logout
+        </button>
+      } @else {
+        <a mat-button routerLink="/login" routerLinkActive="active-link">Login</a>
+      }
     </mat-toolbar>
 
     <main class="page-content">

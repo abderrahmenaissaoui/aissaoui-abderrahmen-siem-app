@@ -1,0 +1,26 @@
+<section class="users-page">
+  <h2>User Management</h2>
+  <p class="subtitle">Admin-only list of registered SIEM accounts.</p>
+
+  @if (loading()) {
+    <div class="state-box">
+      <mat-spinner diameter="36" />
+      <p>Loading users...</p>
+    </div>
+  } @else if (error()) {
+    <p class="error-banner">{{ error() }}</p>
+  } @else {
+    <mat-card appearance="outlined">
+      <mat-list>
+        @for (user of users(); track user.id) {
+          <mat-list-item>
+            <mat-icon matListItemIcon aria-hidden="true">person</mat-icon>
+            <span matListItemTitle>{{ user.username }}</span>
+            <span matListItemLine>ID: {{ user.id }}</span>
+            <mat-chip matListItemMeta highlighted>{{ user.role }}</mat-chip>
+          </mat-list-item>
+        }
+      </mat-list>
+    </mat-card>
+  }
+</section>

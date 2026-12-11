@@ -1,5 +1,6 @@
 const express = require('express');
 const alertRepository = require('../repositories/alert.repository');
+const { requireAuth, requireRole } = require('../middleware/auth.middleware');
 const {
   SEVERITIES,
   STATUSES,
@@ -399,7 +400,7 @@ router.post('/:id/notes', (req, res) => {
  *       404:
  *         description: Alert not found.
  */
-router.delete('/:id', (req, res) => {
+router.delete('/:id', requireAuth, requireRole('admin'), (req, res) => {
   const id = parseId(req.params.id);
   if (!id) {
     return res.status(400).json({ error: 'Alert id must be a positive integer.' });

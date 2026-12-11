@@ -24,9 +24,11 @@
       <mat-icon aria-hidden="true">visibility</mat-icon>
       View
     </button>
-    <button mat-button color="warn" type="button" (click)="remove.emit(alert.id)">
-      <mat-icon aria-hidden="true">delete</mat-icon>
-      Delete
-    </button>
+    @if (authService.isAdmin()) {
+      <button mat-button color="warn" type="button" (click)="remove.emit(alert.id)">
+        <mat-icon aria-hidden="true">delete</mat-icon>
+        Delete
+      </button>
+    }
   </mat-card-actions>
 </mat-card>

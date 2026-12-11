@@ -1,0 +1,152 @@
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-header h2 {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #64748b;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.kpi-card mat-card-content {
+  padding: 16px;
+}
+
+.kpi-label {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.kpi-open {
+  color: #0369a1;
+}
+
+.kpi-critical {
+  color: #b91c1c;
+}
+
+.panels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bar-row.selected {
+  border-color: #1976d2;
+  background: #eff6ff;
+}
+
+.bar-label {
+  width: 70px;
+  font-weight: 500;
+}
+
+.bar-track {
+  flex: 1;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.bar-critical {
+  background: #dc2626;
+}
+
+.bar-high {
+  background: #ea580c;
+}
+
+.bar-medium {
+  background: #d97706;
+}
+
+.bar-low {
+  background: #0284c7;
+}
+
+.bar-count {
+  width: 28px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.alert-link {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.alert-link:hover {
+  text-decoration: underline;
+}
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.error-box {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.muted {
+  color: #64748b;
+}

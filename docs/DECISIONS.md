@@ -20,4 +20,7 @@
 | 13 | Request validation with plain JS helper functions in `src/validators/` (2026-12-10) | Clear 400 error messages with zero extra library magic, easy to read and explain in the defense |
 | 14 | The AI creates story branches named US<number> and commits on them; I push, open pull requests and merge | Regular commits without effort, while I stay in control of what enters main (needed for the defense) |
 | 15 | Batch mode: up to 4 stories per run, one approval, stacked branches | Much more progress per prompt; commits per task and the handoff keep it safe when the quota stops the run |
+| 16 | Auth crypto with Node built-in `crypto` (`scryptSync` + HS256 JWT) (2026-12-12) | Works offline without extra `npm install` while still hashing passwords and signing standard JWTs |
+| 17 | Store JWT and user in `sessionStorage` (2026-12-12) | Survives page refresh in the same tab and clears automatically when the tab closes (safer than `localStorage`, more convenient than memory-only) |
+| 18 | Enable `AUTH_REQUIRED=true` by default (2026-12-12) | Secures `/api/users` and `DELETE` endpoints by default once login, guards, and interceptors are active |
 '@ | Set-Content docs\DECISIONS.md -Encoding utf8

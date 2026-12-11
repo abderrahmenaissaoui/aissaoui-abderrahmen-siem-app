@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { AuthService } from './services/auth.service';
 
 interface INavLink {
   label: string;
@@ -28,6 +29,8 @@ interface INavLink {
   templateUrl: './app.html',
 })
 export class App {
+  readonly authService = inject(AuthService);
+
   readonly navLinks: INavLink[] = [
     { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
     { label: 'Alerts', path: '/alerts', icon: 'warning' },

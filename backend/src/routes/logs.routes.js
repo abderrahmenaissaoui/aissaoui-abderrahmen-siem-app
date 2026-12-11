@@ -1,5 +1,6 @@
 const express = require('express');
 const logRepository = require('../repositories/log.repository');
+const { requireAuth, requireRole } = require('../middleware/auth.middleware');
 const { isValidIpv4, parsePositiveId } = require('../validators/common.validator');
 const { LOG_ACTIONS, validateLogPayload, parseLogLine } = require('../validators/log.validator');
 
@@ -321,7 +322,7 @@ router.put('/:id', (req, res) => {
  *       404:
  *         description: Log entry not found.
  */
-router.delete('/:id', (req, res) => {
+router.delete('/:id', requireAuth, requireRole('admin'), (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) {
     return res.status(400).json({ error: 'Log entry id must be a positive integer.' });

@@ -1,11 +1,12 @@
 import { DatePipe } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { IAlert } from '../../models/alert.model';
 import { SeverityLabelPipe } from '../../pipes/severity-label-pipe';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   imports: [
@@ -21,6 +22,7 @@ import { SeverityLabelPipe } from '../../pipes/severity-label-pipe';
   templateUrl: './alert-item.component.html',
 })
 export class AlertItemComponent {
+  readonly authService = inject(AuthService);
   @Input({ required: true }) alert!: IAlert;
   @Output() view = new EventEmitter<number>();
   @Output() remove = new EventEmitter<number>();
