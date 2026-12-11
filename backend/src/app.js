@@ -1,22 +1,6 @@
 const express = require('express');
 const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
-<<<<<<< HEAD
-const swaggerSpec = require('./swagger');
-const alertsRouter = require('./routes/alerts.routes');
-
-const app = express();
-
-app.use(cors());
-app.use(express.json());
-
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok' });
-});
-
-app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-app.use('/api/alerts', alertsRouter);
-=======
 const swaggerSpec = require('./config/swagger');
 const alertsRoutes = require('./routes/alerts.routes');
 const logsRoutes = require('./routes/logs.routes');
@@ -59,6 +43,5 @@ app.use('/api/logs', logsRoutes);
 app.use('/api/analysis', analysisRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
->>>>>>> us6
 
 module.exports = app;

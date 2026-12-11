@@ -20,6 +20,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Mini SIEM');
+    expect(compiled.querySelector('.brand-title')?.textContent).toContain('Mini SIEM');
   });
 });

@@ -1,8 +1,5 @@
 import { Component } from '@angular/core';
-<<<<<<< HEAD
 import { IAlert } from '../../models/alert.model';
-=======
->>>>>>> us6
 import { ILogEntry } from '../../models/log-entry.model';
 
 @Component({
@@ -18,7 +15,6 @@ export class DashboardComponent {
     ip: '45.12.8.9',
     username: 'admin',
   };
-<<<<<<< HEAD
 
   sampleAlert: IAlert = {
     id: 1,
@@ -30,6 +26,4 @@ export class DashboardComponent {
     description: 'Multiple failed login attempts on admin account',
     notes: [],
   };
-=======
->>>>>>> us6
 }
