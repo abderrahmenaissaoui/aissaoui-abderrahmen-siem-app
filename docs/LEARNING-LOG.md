@@ -164,6 +164,7 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 
 ## Reactive Forms & Validators / formulaires réactifs (not in the course)
 - Where: frontend/src/app/pages/alert-detail/alert-detail.component.ts, frontend/src/app/pages/alert-detail/alert-detail.component.html
+- Also used in: frontend/src/app/pages/alert-form/alert-form.component.ts, frontend/src/app/pages/alert-form/alert-form.component.html
 - In one sentence: Reactive forms define form fields and validation rules in TypeScript (`FormBuilder`, `Validators`) and bind them to `<form [formGroup]="...">`.
 - Real-life comparison: Like a paper form where each box already has rules printed on it ("required", "at least 3 letters") before you hand it in.
 - How it works here: `noteForm` requires a `note` with `Validators.required` and `Validators.minLength(3)` and disables Submit while invalid.
@@ -179,3 +180,22 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: Browser `window.confirm()`, which cannot be styled to match Material.
 - Common mistake: Forgetting to pass `MAT_DIALOG_DATA` and `MatDialogRef` mocks in the dialog component's unit test.
 - Exam question: How do you pass data into a `MatDialog` component? -> Pass `{ data: ... }` to `dialog.open(...)` and inject `MAT_DIALOG_DATA`.
+
+
+## Custom Validator (ValidatorFn) / validateur personnalisé (not in the course)
+- Where: frontend/src/app/validators/custom-validators.ts, frontend/src/app/pages/alert-form/alert-form.component.ts
+- In one sentence: A custom validator is a function that inspects a form control's value and returns `null` if valid or an error object if invalid.
+- Real-life comparison: Like a security guard checking whether a badge matches the exact `0.0.0.0` IPv4 format before letting the form submit.
+- How it works here: `ipAddressValidator()` tests `control.value` against an IPv4 regex and returns `{ ipAddress: true }` when invalid.
+- Old-style equivalent: Custom directive implementing `NG_VALIDATORS`.
+- Common mistake: Returning `{ ipAddress: true }` for empty values instead of letting `Validators.required` handle emptiness.
+- Exam question: What does an Angular validator return when the input is valid? -> `null`.
+
+## Material Snackbar (MatSnackBar) / notification toast (not in the course)
+- Where: frontend/src/app/pages/alert-form/alert-form.component.ts
+- In one sentence: `MatSnackBar` shows a brief pop-up message at the bottom of the screen to confirm an action.
+- Real-life comparison: Like a short "Message sent" banner that disappears after 3 seconds.
+- How it works here: After creating or updating an alert, `AlertFormComponent` calls `this.snackBar.open(...)` and navigates to `/alerts/:id`.
+- Old-style equivalent: none (same `MatSnackBar` service).
+- Common mistake: Forgetting a `duration` option, leaving the snackbar open until the user clicks Close.
+- Exam question: How do you open a `MatSnackBar` in a standalone component? -> Inject `MatSnackBar` and call `.open(message, action, { duration })`.

@@ -1,1 +1,110 @@
-<p>alert-form works!</p>
+<section class="form-page">
+  <div class="top-bar">
+    <a mat-button [routerLink]="editId() ? ['/alerts', editId()] : ['/alerts']">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      Back
+    </a>
+  </div>
+
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>{{ editId() ? 'Edit Alert #' + editId() : 'New Alert' }}</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (loading()) {
+        <div class="state-box">
+          <mat-spinner diameter="36" />
+          <p>Loading alert...</p>
+        </div>
+      } @else {
+        @if (serverErrors().length > 0) {
+          <div class="server-errors" role="alert">
+            @for (msg of serverErrors(); track msg) {
+              <p>{{ msg }}</p>
+            }
+          </div>
+        }
+
+        <form [formGroup]="alertForm" (ngSubmit)="onSubmit()" class="alert-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Attack type</mat-label>
+            <mat-select formControlName="attackType">
+              @for (type of attackTypes; track type) {
+                <mat-option [value]="type">{{ type }}</mat-option>
+              }
+            </mat-select>
+            @if (alertForm.controls.attackType.hasError('required')) {
+              <mat-error>Attack type is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Severity</mat-label>
+            <mat-select formControlName="severity">
+              @for (sev of severities; track sev) {
+                <mat-option [value]="sev">{{ sev }}</mat-option>
+              }
+            </mat-select>
+            @if (alertForm.controls.severity.hasError('required')) {
+              <mat-error>Severity is required.</mat-error>
+            }
+          </mat-form-field>
+
+          @if (editId()) {
+            <mat-form-field appearance="outline">
+              <mat-label>Status</mat-label>
+              <mat-select formControlName="status">
+                @for (st of statuses; track st) {
+                  <mat-option [value]="st">{{ st }}</mat-option>
+                }
+              </mat-select>
+              @if (alertForm.controls.status.hasError('required')) {
+                <mat-error>Status is required.</mat-error>
+              }
+            </mat-form-field>
+          }
+
+          <mat-form-field appearance="outline">
+            <mat-label>Source IP (IPv4)</mat-label>
+            <input matInput formControlName="ip" placeholder="e.g. 192.168.1.50" />
+            @if (alertForm.controls.ip.hasError('required')) {
+              <mat-error>IP address is required.</mat-error>
+            } @else if (alertForm.controls.ip.hasError('ipAddress')) {
+              <mat-error>Enter a valid IPv4 address (e.g. 45.12.8.9).</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea
+              matInput
+              rows="3"
+              formControlName="description"
+              placeholder="Describe the suspicious activity..."
+            ></textarea>
+            @if (alertForm.controls.description.hasError('required')) {
+              <mat-error>Description is required.</mat-error>
+            } @else if (alertForm.controls.description.hasError('minlength')) {
+              <mat-error>Description must be at least 5 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <div class="form-actions">
+            <a mat-stroked-button [routerLink]="editId() ? ['/alerts', editId()] : ['/alerts']">
+              Cancel
+            </a>
+            <button
+              mat-flat-button
+              color="primary"
+              type="submit"
+              [disabled]="alertForm.invalid || saving()"
+            >
+              {{ editId() ? 'Save Changes' : 'Create Alert' }}
+            </button>
+          </div>
+        </form>
+      }
+    </mat-card-content>
+  </mat-card>
+</section>

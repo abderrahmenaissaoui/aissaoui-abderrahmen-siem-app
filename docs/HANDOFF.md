@@ -1,14 +1,13 @@
 # HANDOFF - read this first
 Updated: 2026-12-11, Antigravity
-Branch: US9
-Last commit: d4ae643 US-009: add ConfirmDialogComponent and alert detail route
+Branch: US10
+Last commit: f3d0fe8 US-010: add ipAddress validator and alert form routes
 
 ## Current story
-US-010 - Alert form (status: in progress)
+US-011 - Log entries pages (status: not started)
 
 ## Task checklist
-- [x] Create shared ipAddress validator and register /alerts/new and /alerts/:id/edit routes
-- [ ] Implement shared AlertFormComponent (create & edit, errors, snackbar, server 400 handling)
+- (empty: copy the tasks of the approved plan here and tick them as they are verified)
 
 ## Stories done
 - US-000 - Repo structure, Git, AI architecture, course summaries (by hand)
@@ -21,15 +20,16 @@ US-010 - Alert form (status: in progress)
 - US-007 - Application shell (2026-12-11)
 - US-008 - Alerts list (2026-12-11)
 - US-009 - Alert detail and workflow (2026-12-11)
+- US-010 - Alert form (2026-12-11)
 
 ## Next story after the current one
-US-011 - Log entries pages
+US-012 - Log analyzer page
 
 ## Batch queue
 - US-007 (branch: us7) - done
 - US-008 (branch: US8) - done
 - US-009 (branch: US9) - done
-- US-010 (branch: US10) - in progress
+- US-010 (branch: US10) - done
 
 ## How to run
 - Frontend: cd frontend, npm install, npm start (http://localhost:4200)
