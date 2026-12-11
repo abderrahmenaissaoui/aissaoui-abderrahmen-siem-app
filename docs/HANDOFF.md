@@ -7,7 +7,7 @@ Last commit: d4ae643 US-009: add ConfirmDialogComponent and alert detail route
 US-010 - Alert form (status: in progress)
 
 ## Task checklist
-- [ ] Create shared ipAddress validator and register /alerts/new and /alerts/:id/edit routes
+- [x] Create shared ipAddress validator and register /alerts/new and /alerts/:id/edit routes
 - [ ] Implement shared AlertFormComponent (create & edit, errors, snackbar, server 400 handling)
 
 ## Stories done
