@@ -5,7 +5,6 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 '@ | Set-Content docs\LEARNING-LOG.md -Encoding utf8
 
 
-<<<<<<< HEAD
 ## Interface / interface (modèle de données) (course: lessons/01-template-syntax.md)
 - Where: frontend/src/app/models/user.model.ts, frontend/src/app/models/alert.model.ts, frontend/src/app/models/log-entry.model.ts
 - In one sentence: An interface is a blueprint that describes the exact fields and types an object must have.
@@ -60,7 +59,6 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: none.
 - Common mistake: Writing `@swagger` comments with wrong indentation (YAML is strict about spaces) so routes do not appear.
 - Exam question: Where is Swagger UI accessible in our backend? -> At `http://localhost:5000/swagger`.
-=======
 ## Interface (Data Model) / interface (modèle de données) (course: lessons/01-template-syntax.md)
 - Where: frontend/src/app/models/user.model.ts
 - Also used in: frontend/src/app/models/alert.model.ts, frontend/src/app/models/log-entry.model.ts
@@ -108,4 +106,3 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: none (same `.spec.ts` pattern).
 - Common mistake: Leaving default generated tests expecting `'Hello, <app-name>'` after changing `app.html`.
 - Exam question: What is the `.spec.ts` file created with a component? -> Its unit test file, used to test the component and its methods.
->>>>>>> us6

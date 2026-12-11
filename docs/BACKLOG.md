@@ -1,7 +1,7 @@
-# BACKLOG - Mini SIEM
+﻿# BACKLOG - Mini SIEM
 
 How to use
-- HANDOFF.md names the current story. One story = one branch (feature/US-0xx-name), one GitHub Issue, one pull request.
+- HANDOFF.md names the current story. One story = one branch (US<number>, for example US8), one GitHub Issue, one pull request.
 - Stories are in work order. Do not start a story before the ones it depends on are done.
 - Priority: M = must (graded), S = should, C = could (bonus or polish).
 - Size: S = about one session, M = two or three, L = four or more. A session means one run of the AI before the quota stops it.
@@ -233,3 +233,4 @@ Replace the in-memory repository with a database (SQLite, or PostgreSQL as a com
 
 ### US-022 Polish [C, M]
 Accessibility check, dark theme toggle, export alerts to CSV, final responsive review.
+
