@@ -1,1 +1,74 @@
-<p>alerts works!</p>
+<section class="alerts-page">
+  <header class="page-header">
+    <div>
+      <h2>Security Alerts</h2>
+      <p class="subtitle">Browse, filter, and investigate detected security incidents.</p>
+    </div>
+    <a mat-flat-button color="primary" routerLink="/alerts/new">
+      <mat-icon aria-hidden="true">add</mat-icon>
+      New Alert
+    </a>
+  </header>
+
+  <div class="filters-bar">
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Search IP or description</mat-label>
+      <input
+        matInput
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="e.g. 45.12.8.9 or SSH"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Severity</mat-label>
+      <mat-select [(ngModel)]="severityFilter">
+        <mat-option value="">All severities</mat-option>
+        <mat-option value="low">Low</mat-option>
+        <mat-option value="medium">Medium</mat-option>
+        <mat-option value="high">High</mat-option>
+        <mat-option value="critical">Critical</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Status</mat-label>
+      <mat-select [(ngModel)]="statusFilter">
+        <mat-option value="">All statuses</mat-option>
+        <mat-option value="open">Open</mat-option>
+        <mat-option value="investigating">Investigating</mat-option>
+        <mat-option value="resolved">Resolved</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button type="button" (click)="clearFilters()">Reset</button>
+  </div>
+
+  @if (alertService.loading()) {
+    <div class="state-box">
+      <mat-spinner diameter="36" />
+      <p>Loading alerts...</p>
+    </div>
+  } @else if (alertService.error()) {
+    <div class="state-box error-box">
+      <p>{{ alertService.error() }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="alertService.loadAlerts()">
+        Retry
+      </button>
+    </div>
+  } @else if (filteredAlerts().length === 0) {
+    <div class="state-box">
+      <p>No alerts match the current filters.</p>
+    </div>
+  } @else {
+    <p class="results-count">Showing {{ filteredAlerts().length }} alert(s)</p>
+    @for (alert of filteredAlerts(); track alert.id) {
+      <siem-alert-item
+        [alert]="alert"
+        (view)="onViewAlert($event)"
+        (remove)="onDeleteAlert($event)"
+      />
+    }
+  }
+</section>

@@ -1,0 +1,32 @@
+<mat-card class="alert-card" appearance="outlined">
+  <mat-card-header class="alert-header">
+    <mat-card-title>{{ alert.attackType }}</mat-card-title>
+    <mat-card-subtitle>
+      IP: <strong>{{ alert.ip }}</strong> · {{ alert.timestamp | date: 'short' }}
+    </mat-card-subtitle>
+    <span class="spacer"></span>
+    <mat-chip-set aria-label="Alert severity and status">
+      <mat-chip [class]="'severity-chip severity-' + alert.severity" highlighted>
+        {{ alert.severity | severityLabel }}
+      </mat-chip>
+      <mat-chip [class]="'status-chip status-' + alert.status">
+        {{ alert.status }}
+      </mat-chip>
+    </mat-chip-set>
+  </mat-card-header>
+
+  <mat-card-content class="alert-body">
+    <p>{{ alert.description }}</p>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button mat-button color="primary" type="button" (click)="view.emit(alert.id)">
+      <mat-icon aria-hidden="true">visibility</mat-icon>
+      View
+    </button>
+    <button mat-button color="warn" type="button" (click)="remove.emit(alert.id)">
+      <mat-icon aria-hidden="true">delete</mat-icon>
+      Delete
+    </button>
+  </mat-card-actions>
+</mat-card>
