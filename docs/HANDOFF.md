@@ -1,40 +1,16 @@
-﻿# HANDOFF - read this first
-Updated: 2026-12-11 (Antigravity)
-
-## Done
-- Repo structure created; workflow rules updated to full user story per turn.
-- Story 0 completed: `IUser`, `IAlert`, `ILogEntry`, `"prefix": "siem"`, `DashboardComponent` (`--type=component`).
-- Story 1 completed:
-  - Created `backend/package.json`, `src/app.js`, `src/server.js`, `src/swagger.js`.
-  - Created `src/data/alerts.data.js` and `src/routes/alerts.routes.js` (full CRUD + Swagger docs at `/swagger`).
-  - Verified `/api/health` (200), `/swagger/` (200), and all Alert CRUD endpoints (200, 201, 204, 400, 404).
+# HANDOFF - read this first
 Updated: 2026-12-11, Antigravity
-Branch: US05 (create feature/US-006-statistics-endpoint before committing)
-Last commit: 705620b Detection engine
+Branch: us7
+Last commit: 3b32988 US-007: add api config and placeholder route pages
 
 ## Current story
-US-007 - Application shell (status: not started)
+US-008 - Alerts list (status: in progress)
 
 ## Task checklist
-- (empty: copy the tasks of the approved plan here and tick them as they are verified)
+- [ ] Enable HttpClient and create AlertService with signals
+- [ ] Create SeverityLabelPipe and reusable AlertItemComponent (@Input/@Output)
+- [ ] Implement Alerts list page with computed() filters and states
 
-## Next step (exactly one)
-- Story 2 — Backend: LogEntry CRUD (`backend/`): add in-memory store, full CRUD routes (`/api/logs`), and Swagger documentation matching `ILogEntry`.
-
-## Then (backlog, in order)
-2b. Frontend: install Angular Material and create the global theme.
-3. Frontend: services with HttpClient, alert pages, routing.
-4. Custom pipe, custom validator, signals store.
-5. Tests (one service, one component).
-6. Login + guard + interceptor (bonus).
-7. Dockerfiles, docker-compose, README with Swagger screenshot.
-
-## How to run
-- Backend: `cd backend`, `npm start` (API: http://localhost:5000, Swagger: http://localhost:5000/swagger)
-- Frontend: `cd frontend`, `npm install`, `npm start` (http://localhost:4200)
-
-## Problems / open questions
-- Old files `frontend/src/app/pages/dashboard/dashboard.{ts,html,css,spec.ts}` still exist (awaiting user permission to delete).
 ## Stories done
 - US-000 - Repo structure, Git, AI architecture, course summaries (by hand)
 - US-001 - Course alignment and user model
@@ -43,12 +19,16 @@ US-007 - Application shell (status: not started)
 - US-004 - Log entries API
 - US-005 - Detection engine
 - US-006 - Statistics endpoint
+- US-007 - Application shell (2026-12-11)
 
 ## Next story after the current one
-US-008 - Alerts list
+US-009 - Alert detail and workflow
 
 ## Batch queue
-- (none)
+- US-007 (branch: us7) - done
+- US-008 (branch: US8) - in progress
+- US-009 (branch: US9) - queued
+- US-010 (branch: US10) - queued
 
 ## How to run
 - Frontend: cd frontend, npm install, npm start (http://localhost:4200)
@@ -56,4 +36,3 @@ US-008 - Alerts list
 
 ## Problems / open questions
 - None
-

@@ -1,7 +1,29 @@
 import { Routes } from '@angular/router';
-import { DashboardComponent } from './pages/dashboard/dashboard.component';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'dashboard', pathMatch: 'full'},
-    { path: 'dashboard', component: DashboardComponent }
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./pages/dashboard/dashboard.component').then((m) => m.DashboardComponent),
+  },
+  {
+    path: 'alerts',
+    loadComponent: () =>
+      import('./pages/alerts/alerts.component').then((m) => m.AlertsComponent),
+  },
+  {
+    path: 'logs',
+    loadComponent: () => import('./pages/logs/logs.component').then((m) => m.LogsComponent),
+  },
+  {
+    path: 'analyzer',
+    loadComponent: () =>
+      import('./pages/analyzer/analyzer.component').then((m) => m.AnalyzerComponent),
+  },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./pages/not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];
