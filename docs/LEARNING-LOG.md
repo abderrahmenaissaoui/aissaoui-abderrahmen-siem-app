@@ -59,3 +59,49 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: none.
 - Common mistake: Writing `@swagger` comments with wrong indentation (YAML is strict about spaces) so routes do not appear.
 - Exam question: Where is Swagger UI accessible in our backend? -> At `http://localhost:5000/swagger`.
+
+
+## Routing & RouterOutlet / routage & point de sortie du routeur (course: lessons/05-routing.md)
+- Where: frontend/src/app/app.routes.ts, frontend/src/app/app.html
+- In one sentence: Routing maps URLs to components in `app.routes.ts`, and `<router-outlet />` is the slot where the active page appears.
+- Real-life comparison: Like a hotel directory (`app.routes.ts`) that sends visitors to the right room, and a picture frame (`<router-outlet />`) that swaps the photo inside.
+- How it works here: `''` redirects to `'dashboard'` (`pathMatch: 'full'`), feature URLs load their page, and `'**'` (last) catches unknown URLs for the 404 page.
+- Old-style equivalent: Same `Routes` and `<router-outlet />`, except standalone apps use `provideRouter(routes)` instead of `RouterModule.forRoot(routes)`.
+- Common mistake: Putting a leading slash in `path` (like `'/dashboard'`), forgetting `pathMatch: 'full'` on `''`, or not putting `'**'` last.
+- Exam question: Why does `{ path: '', redirectTo: 'dashboard', pathMatch: 'full' }` need `pathMatch: 'full'`? -> Without it, `''` matches the start of every URL.
+
+## Template control flow (@for, @if) / flux de contrôle (course: lessons/01-template-syntax.md)
+- Where: frontend/src/app/app.html
+- In one sentence: `@for` repeats an HTML block for each item in a list, and `@if` shows or hides a block based on a condition.
+- Real-life comparison: Like a stamp that prints one menu row per dish (`@for`), or a curtain that only opens when a condition is true (`@if`).
+- How it works here: `@for (link of navLinks; track link.path)` renders each navigation link in both the desktop toolbar and the mobile drawer.
+- Old-style equivalent: `*ngFor="let link of navLinks"` and `*ngIf="condition"`.
+- Common mistake: Forgetting `track` in `@for`, which Angular requires to identify each row efficiently.
+- Exam question: What is the old-style directive equivalent of `@for` and `@if`? -> `*ngFor` and `*ngIf`.
+
+## Lazy loading (loadComponent) / chargement paresseux (not in the course)
+- Where: frontend/src/app/app.routes.ts
+- In one sentence: `loadComponent` downloads a page's JavaScript only when the user actually visits that route.
+- Real-life comparison: Like packing only your coat when you walk out, instead of carrying your whole closet everywhere.
+- How it works here: Each route uses `loadComponent: () => import(...).then(m => m.Component)` so the initial bundle stays smaller.
+- Old-style equivalent: `loadChildren` with an `NgModule`.
+- Common mistake: Importing the component at the top of `app.routes.ts`, which cancels lazy loading.
+- Exam question: Why use `loadComponent` instead of `component` in `app.routes.ts`? -> To split pages into separate chunks loaded on demand.
+
+## routerLink & routerLinkActive (not in the course)
+- Where: frontend/src/app/app.html, frontend/src/app/pages/not-found/not-found.component.html
+- In one sentence: `routerLink` navigates between Angular pages without reloading the browser, and `routerLinkActive` adds a CSS class when that link's URL is active.
+- Real-life comparison: Like an elevator button that lights up to show which floor you are currently on.
+- How it works here: `[routerLink]="link.path"` switches pages smoothly, and `routerLinkActive="active-link"` highlights the current tab.
+- Old-style equivalent: none (same in Angular 16 and 22).
+- Common mistake: Using `href="/alerts"` instead of `routerLink="/alerts"`, which forces a full page reload.
+- Exam question: What happens if you use `href` instead of `routerLink` in an Angular SPA? -> The browser reloads the entire app and loses in-memory state.
+
+## Angular Material (not in the course)
+- Where: frontend/src/styles.css, frontend/src/app/app.ts, frontend/src/app/app.html
+- In one sentence: Angular Material is Google's official UI component library providing pre-built accessible toolbars, buttons, icons, and dialogs.
+- Real-life comparison: Like buying pre-built kitchen cabinets instead of sawing every plank by hand.
+- How it works here: `styles.css` loads one global theme (`azure-blue.css`), and `App` imports `MatToolbarModule`, `MatSidenavModule`, `MatButtonModule`, and `MatIconModule`.
+- Old-style equivalent: Same Material modules, except imported in `NgModule` instead of standalone `imports`.
+- Common mistake: Forgetting to import the Material module (e.g. `MatButtonModule`) in the standalone component's `imports` array.
+- Exam question: Where do global Material themes go in an Angular project? -> In `src/styles.css` (or `angular.json` styles).

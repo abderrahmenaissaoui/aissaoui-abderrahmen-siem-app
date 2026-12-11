@@ -1,15 +1,15 @@
 # HANDOFF - read this first
 Updated: 2026-12-11, Antigravity
 Branch: us7
-Last commit: 4674619 Merge branch 'main' of https://github.com/abderrahmenaissaoui/aissaoui-abderrahmen-siem-app
+Last commit: 3b32988 US-007: add api config and placeholder route pages
 
 ## Current story
-US-007 - Application shell (status: in progress)
+US-008 - Alerts list (status: in progress)
 
 ## Task checklist
-- [x] Install Angular Material and configure one global theme
-- [x] Store API base URL in one place and generate placeholder feature pages
-- [ ] Build responsive Material layout shell and lazy-loaded routes
+- [ ] Enable HttpClient and create AlertService with signals
+- [ ] Create SeverityLabelPipe and reusable AlertItemComponent (@Input/@Output)
+- [ ] Implement Alerts list page with computed() filters and states
 
 ## Stories done
 - US-000 - Repo structure, Git, AI architecture, course summaries (by hand)
@@ -19,13 +19,14 @@ US-007 - Application shell (status: in progress)
 - US-004 - Log entries API
 - US-005 - Detection engine
 - US-006 - Statistics endpoint
+- US-007 - Application shell (2026-12-11)
 
 ## Next story after the current one
-US-008 - Alerts list
+US-009 - Alert detail and workflow
 
 ## Batch queue
-- US-007 (branch: us7) - in progress
-- US-008 (branch: US8) - queued
+- US-007 (branch: us7) - done
+- US-008 (branch: US8) - in progress
 - US-009 (branch: US9) - queued
 - US-010 (branch: US10) - queued
 

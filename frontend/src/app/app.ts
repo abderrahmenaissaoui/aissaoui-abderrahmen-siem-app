@@ -1,12 +1,37 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatListModule } from '@angular/material/list';
+
+interface INavLink {
+  label: string;
+  path: string;
+  icon: string;
+}
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    MatToolbarModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSidenavModule,
+    MatListModule,
+  ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('siem-app');
+  readonly navLinks: INavLink[] = [
+    { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
+    { label: 'Alerts', path: '/alerts', icon: 'warning' },
+    { label: 'Logs', path: '/logs', icon: 'article' },
+    { label: 'Analyzer', path: '/analyzer', icon: 'manage_search' },
+  ];
 }
