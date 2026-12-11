@@ -16,4 +16,6 @@
 | 11 | Lesson summaries in docs/course/lessons, same format as the outline | Study material for me, and a reference for the AI |
 | 12 | AI works in plan mode, one full user story at a time (supersedes #5) | Completes a meaningful feature/story per turn while still keeping checkpoints and explanations (2026-12-11) |
 | 13 | Backend uses an in-memory JS array store + swagger-jsdoc at /swagger | Fast to set up and Dockerize without a separate database server for this mini SIEM (2026-12-11) |
+| 12 | OpenAPI docs with `swagger-jsdoc` + `swagger-ui-express` (2026-12-10) | JSDoc `@openapi` comments sit right above each Express route, so docs stay in sync with the code |
+| 13 | Request validation with plain JS helper functions in `src/validators/` (2026-12-10) | Clear 400 error messages with zero extra library magic, easy to read and explain in the defense |
 '@ | Set-Content docs\DECISIONS.md -Encoding utf8
