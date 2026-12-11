@@ -1,8 +1,8 @@
 ---
 name: learning-log
-description: Use after every completed step to document, in beginner-friendly language, each course concept used in the code, in docs/LEARNING-LOG.md.
+description: Use after every completed user story to document, in beginner-friendly language, each course concept used in the code, in docs/LEARNING-LOG.md.
 ---
-1. List the Angular concepts used or touched in this step (component, binding, directive, pipe, service, signal, route, form, guard, interceptor, test, etc.).
+1. List the Angular concepts used or touched in this story (component, binding, directive, pipe, service, signal, route, form, guard, interceptor, test, etc.).
 2. Open the matching lesson in docs/course/lessons/ (index in docs/course/structure.md). Use the course's words, and the French term from the glossary when there is one.
 3. For each concept, add one entry at the bottom of docs/LEARNING-LOG.md in this format:
 

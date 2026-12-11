@@ -13,13 +13,13 @@ Course: docs/course/structure.md (outline, lesson index, English/French glossary
 - Entities with full CRUD: Alert, LogEntry. User (roles analyst, admin) for login.
 
 # Workflow (always follow)
-1. Read docs/HANDOFF.md. Then read ONLY the lesson files that relate to the current step, not all of them.
-2. Propose a short plan and WAIT for my approval. The plan must name the course concepts and the lesson files it relies on.
-3. Do ONE small step only.
+1. Read docs/HANDOFF.md. Then read ONLY the lesson files that relate to the current story, not all of them.
+2. Propose a short plan for the full story and WAIT for my approval. The plan must name the course concepts and the lesson files it relies on.
+3. Execute ONE full user story at a time (all tasks in that story), not small steps.
 4. Verify (build or test) and report the result.
 5. Explain each file you created or changed in 3 simple sentences.
-6. Use the learning-log skill to document every course concept used in this step.
-7. Use the handoff skill to update docs/HANDOFF.md after EVERY completed step, because my quota can run out without warning.
+6. Use the learning-log skill to document every course concept used in this story.
+7. Use the handoff skill to update docs/HANDOFF.md after EVERY completed story, because my quota can run out without warning.
 8. Tell me to commit. Never run git commit or git push. Read-only git commands (status, log, diff) are fine.
 
 # Course rules (the exam and the defense follow the course)

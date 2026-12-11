@@ -4,7 +4,7 @@ export type AlertStatus = 'open' | 'investigating' | 'resolved';
 
 export type AttackType = 'Brute Force' | 'SQL Injection' | 'Suspicious Login';
 
-export interface Alert {
+export interface IAlert {
   id: number;
   attackType: AttackType;
   severity: Severity;

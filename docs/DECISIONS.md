@@ -14,4 +14,6 @@
 | 9 | Follow the course conventions: --type=component, I-prefix interfaces, prefix "siem" | The professor grades on the course, so the code matches what he taught |
 | 10 | Templates use @if/@for, and the learning log also shows *ngIf/*ngFor | The assignment accepts both, and the exam may use the old syntax |
 | 11 | Lesson summaries in docs/course/lessons, same format as the outline | Study material for me, and a reference for the AI |
+| 12 | AI works in plan mode, one full user story at a time (supersedes #5) | Completes a meaningful feature/story per turn while still keeping checkpoints and explanations (2026-12-11) |
+| 13 | Backend uses an in-memory JS array store + swagger-jsdoc at /swagger | Fast to set up and Dockerize without a separate database server for this mini SIEM (2026-12-11) |
 '@ | Set-Content docs\DECISIONS.md -Encoding utf8
