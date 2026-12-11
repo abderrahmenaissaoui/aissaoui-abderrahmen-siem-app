@@ -43,7 +43,9 @@ npm start
 3. **Suspicious Login** (`suspicious-login.rule.js`): `LOGIN_SUCCESS` outside `08:00`–`18:00` UTC → `medium`.
 
 ## Swagger UI
-Interactive API documentation is available at `http://localhost:5000/swagger` (add a screenshot at `docs/swagger-screenshot.png` before final submission).
+Interactive API documentation is available at `http://localhost:5000/swagger`.
+
+![Swagger UI](docs/swagger-screenshot.png)
 
 ## Tests
 - Backend unit tests: `cd backend && npm test`
