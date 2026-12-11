@@ -13,6 +13,11 @@ export const routes: Routes = [
       import('./pages/alerts/alerts.component').then((m) => m.AlertsComponent),
   },
   {
+    path: 'alerts/:id',
+    loadComponent: () =>
+      import('./pages/alert-detail/alert-detail.component').then((m) => m.AlertDetailComponent),
+  },
+  {
     path: 'logs',
     loadComponent: () => import('./pages/logs/logs.component').then((m) => m.LogsComponent),
   },

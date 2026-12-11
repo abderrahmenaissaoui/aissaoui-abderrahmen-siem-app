@@ -7,7 +7,7 @@ Last commit: 847fcb4 US-008: add SeverityLabelPipe and AlertItemComponent
 US-009 - Alert detail and workflow (status: in progress)
 
 ## Task checklist
-- [ ] Create ConfirmDialogComponent and register /alerts/:id route
+- [x] Create ConfirmDialogComponent and register /alerts/:id route
 - [ ] Implement AlertDetailComponent (fields, notes, status workflow, reactive note form, delete dialog)
 
 ## Stories done
