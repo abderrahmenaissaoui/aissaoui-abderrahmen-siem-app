@@ -8,7 +8,7 @@ US-008 - Alerts list (status: in progress)
 
 ## Task checklist
 - [x] Enable HttpClient and create AlertService with signals
-- [ ] Create SeverityLabelPipe and reusable AlertItemComponent (@Input/@Output)
+- [x] Create SeverityLabelPipe and reusable AlertItemComponent (@Input/@Output)
 - [ ] Implement Alerts list page with computed() filters and states
 
 ## Stories done

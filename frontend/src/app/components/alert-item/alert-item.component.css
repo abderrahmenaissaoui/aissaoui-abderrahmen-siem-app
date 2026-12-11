@@ -1,0 +1,53 @@
+.alert-card {
+  margin-bottom: 12px;
+}
+
+.alert-header {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.alert-body {
+  padding-top: 8px;
+}
+
+.severity-chip.severity-low {
+  --mdc-chip-elevated-container-color: #e0f2fe;
+  --mdc-chip-label-text-color: #0369a1;
+}
+
+.severity-chip.severity-medium {
+  --mdc-chip-elevated-container-color: #fef3c7;
+  --mdc-chip-label-text-color: #b45309;
+}
+
+.severity-chip.severity-high {
+  --mdc-chip-elevated-container-color: #ffedd5;
+  --mdc-chip-label-text-color: #c2410c;
+}
+
+.severity-chip.severity-critical {
+  --mdc-chip-elevated-container-color: #fee2e2;
+  --mdc-chip-label-text-color: #b91c1c;
+}
+
+.status-chip.status-open {
+  --mdc-chip-elevated-container-color: #f1f5f9;
+  --mdc-chip-label-text-color: #334155;
+}
+
+.status-chip.status-investigating {
+  --mdc-chip-elevated-container-color: #ede9fe;
+  --mdc-chip-label-text-color: #6d28d9;
+}
+
+.status-chip.status-resolved {
+  --mdc-chip-elevated-container-color: #dcfce7;
+  --mdc-chip-label-text-color: #15803d;
+}
