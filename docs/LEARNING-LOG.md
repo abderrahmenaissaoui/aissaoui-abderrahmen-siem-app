@@ -226,3 +226,31 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: none (same `.spec.ts` pattern).
 - Common mistake: Leaving default generated tests expecting `'Hello, <app-name>'` after changing `app.html`.
 - Exam question: What is the `.spec.ts` file created with a component? -> Its unit test file, used to test the component and its methods.
+
+
+## Linked Signal (linkedSignal) / signal lié (course: lessons/04-signals-computed-linked.md)
+- Where: frontend/src/app/pages/dashboard/dashboard.component.ts
+- In one sentence: `linkedSignal()` creates a writable signal that automatically resets whenever its source signal changes.
+- Real-life comparison: Like a scoreboard that lets you add points during a match, then resets to 0 when a new match starts.
+- How it works here: `selectedSeverity` can be toggled by clicking a severity bar, and resets to `null` whenever `alertService.alerts` reloads.
+- Old-style equivalent: Manually resetting a variable inside a subscription or `ngOnChanges`.
+- Common mistake: Putting `()` on `source: this.alertService.alerts()` instead of passing the signal reference `this.alertService.alerts`.
+- Exam question: What is the difference between `computed()` and `linkedSignal()`? -> `computed()` is read-only; `linkedSignal()` is writable and resets when its source changes.
+
+## Route Guards (CanActivateFn) / gardes de route (not in the course)
+- Where: frontend/src/app/guards/auth.guard.ts, frontend/src/app/guards/role.guard.ts, frontend/src/app/app.routes.ts
+- In one sentence: A route guard is a function that decides whether a user is allowed to open a route or should be redirected elsewhere.
+- Real-life comparison: Like a security badge reader at a door: no badge sends you to reception (`/login`), and analyst badges cannot open the admin room.
+- How it works here: `authGuard` redirects anonymous users to `/login` with `returnUrl`, and `roleGuard('admin')` protects `/admin/users`.
+- Old-style equivalent: Class-based guard implementing the `CanActivate` interface.
+- Common mistake: Returning `false` instead of a `UrlTree` (`router.createUrlTree(['/login'])`), which leaves the user stuck on a blank screen.
+- Exam question: What does `authGuard` return when a user is not logged in? -> A `UrlTree` redirecting to `/login`.
+
+## HTTP Interceptors (HttpInterceptorFn) / intercepteurs HTTP (not in the course)
+- Where: frontend/src/app/interceptors/auth.interceptor.ts, frontend/src/app/interceptors/error.interceptor.ts, frontend/src/app/app.config.ts
+- In one sentence: An interceptor is a middleware function that inspects or modifies every outgoing HTTP request and incoming HTTP response in one place.
+- Real-life comparison: Like a mailroom that stamps every outgoing letter with your badge (`Authorization: Bearer ...`) and flags any returned errors.
+- How it works here: `authInterceptor` attaches the JWT to API requests, and `errorInterceptor` handles `401`, `403`, and `5xx`/network errors globally.
+- Old-style equivalent: Class implementing `HttpInterceptor` registered with `HTTP_INTERCEPTORS` multi-provider.
+- Common mistake: Forgetting `withInterceptors([...])` inside `provideHttpClient(...)` in `app.config.ts`.
+- Exam question: Where are functional HTTP interceptors registered in standalone Angular? -> Inside `provideHttpClient(withInterceptors([...]))` in `app.config.ts`.

@@ -64,16 +64,18 @@
           <mat-icon aria-hidden="true">edit</mat-icon>
           Edit
         </a>
-        <button
-          mat-stroked-button
-          color="warn"
-          type="button"
-          [disabled]="saving()"
-          (click)="confirmDelete()"
-        >
-          <mat-icon aria-hidden="true">delete</mat-icon>
-          Delete
-        </button>
+        @if (authService.isAdmin()) {
+          <button
+            mat-stroked-button
+            color="warn"
+            type="button"
+            [disabled]="saving()"
+            (click)="confirmDelete()"
+          >
+            <mat-icon aria-hidden="true">delete</mat-icon>
+            Delete
+          </button>
+        }
       </mat-card-actions>
     </mat-card>
 

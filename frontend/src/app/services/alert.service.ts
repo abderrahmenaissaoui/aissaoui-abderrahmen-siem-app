@@ -13,6 +13,16 @@ export interface IAlertPayload {
   notes?: string[];
 }
 
+export interface IAnalysisResult {
+  totalCreated: number;
+  byRule: {
+    bruteForce: number;
+    sqlInjection: number;
+    suspiciousLogin: number;
+  };
+  createdAlerts: IAlert[];
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -82,5 +92,11 @@ export class AlertService {
     return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(
       tap(() => this.alertsState.update((list) => list.filter((a) => a.id !== id)))
     );
+  }
+
+  runAnalysis(): Observable<IAnalysisResult> {
+    return this.http
+      .post<IAnalysisResult>(`${API_BASE_URL}/analysis/run`, {})
+      .pipe(tap(() => this.loadAlerts()));
   }
 }

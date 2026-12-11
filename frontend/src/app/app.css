@@ -27,6 +27,15 @@
   font-weight: 600;
 }
 
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.user-badge {
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
 .menu-button {
   display: none;
 }

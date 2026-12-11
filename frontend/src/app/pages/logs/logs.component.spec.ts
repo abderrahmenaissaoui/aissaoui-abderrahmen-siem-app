@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { LogsComponent } from './logs.component';
 
 describe('LogsComponent', () => {
@@ -8,6 +11,7 @@ describe('LogsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LogsComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LogsComponent);
@@ -15,7 +19,11 @@ describe('LogsComponent', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create and enforce cross-field validation', () => {
     expect(component).toBeTruthy();
+    component.logForm.patchValue({ action: 'LOGIN_FAILED', ip: '10.0.0.1', username: '' });
+    expect(component.logForm.hasError('usernameRequired')).toBe(true);
+    component.logForm.patchValue({ username: 'admin' });
+    expect(component.logForm.valid).toBe(true);
   });
 });

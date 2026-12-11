@@ -1,39 +1,37 @@
 # HANDOFF - read this first
-Updated: 2026-12-11, Antigravity
-Branch: US10
-Last commit: f3d0fe8 US-010: add ipAddress validator and alert form routes
+Updated: 2026-12-12, Antigravity
+Branch: main (sandbox blocked .git writes; user to create branch / commit)
+Last commit: main
 
 ## Current story
-US-011 - Log entries pages (status: not started)
+All required stories (US-000 to US-020) complete! Optional: US-021, US-022.
 
 ## Task checklist
-- (empty: copy the tasks of the approved plan here and tick them as they are verified)
+- (all required stories completed)
 
 ## Stories done
-- US-000 - Repo structure, Git, AI architecture, course summaries (by hand)
-- US-001 - Course alignment and user model
-- US-002 - Backend skeleton with Swagger
-- US-003 - Alerts API
-- US-004 - Log entries API
-- US-005 - Detection engine
-- US-006 - Statistics endpoint
-- US-007 - Application shell (2026-12-11)
-- US-008 - Alerts list (2026-12-11)
-- US-009 - Alert detail and workflow (2026-12-11)
-- US-010 - Alert form (2026-12-11)
+- US-000 to US-010 (previously completed)
+- US-011 - Log entries pages (2026-12-12)
+- US-012 - Log analyzer page (2026-12-12)
+- US-013 - Dashboard (2026-12-12)
+- US-014 - Authentication API (2026-12-12)
+- US-015 - Login and session (2026-12-12)
+- US-016 - Route guards (2026-12-12)
+- US-017 - HTTP interceptors (2026-12-12)
+- US-018 - Unit tests (2026-12-12)
+- US-019 - Docker (2026-12-12)
+- US-020 - Documentation and defense (2026-12-12)
 
 ## Next story after the current one
-US-012 - Log analyzer page
+Optional: US-021 - Persistent database, US-022 - Polish
 
 ## Batch queue
-- US-007 (branch: us7) - done
-- US-008 (branch: US8) - done
-- US-009 (branch: US9) - done
-- US-010 (branch: US10) - done
+- US-011 to US-020 - done (all verified; ready for user git branch/commit)
 
 ## How to run
-- Frontend: cd frontend, npm install, npm start (http://localhost:4200)
-- Backend: cd backend, npm install, npm start (http://localhost:5000/swagger)
+- Docker: docker compose up --build (http://localhost:4200, Swagger http://localhost:5000/swagger)
+- Backend: cd backend, npm install, npm start
+- Frontend: cd frontend, npm install, npm start
 
 ## Problems / open questions
-- None
+- Add a Swagger UI screenshot at docs/swagger-screenshot.png before final submission.

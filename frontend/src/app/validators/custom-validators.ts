@@ -12,3 +12,19 @@ export function ipAddressValidator(): ValidatorFn {
     return IPV4_REGEX.test(raw.trim()) ? null : { ipAddress: true };
   };
 }
+
+export function logEntryCrossFieldValidator(): ValidatorFn {
+  return (group: AbstractControl): ValidationErrors | null => {
+    const action = group.get('action')?.value;
+    const username = (group.get('username')?.value ?? '').trim();
+    const url = (group.get('url')?.value ?? '').trim();
+
+    if ((action === 'LOGIN_SUCCESS' || action === 'LOGIN_FAILED') && !username) {
+      return { usernameRequired: true };
+    }
+    if (action === 'REQUEST' && !url) {
+      return { urlRequired: true };
+    }
+    return null;
+  };
+}

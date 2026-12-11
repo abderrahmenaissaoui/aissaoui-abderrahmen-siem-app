@@ -15,6 +15,7 @@ import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-
 import { AlertStatus, IAlert } from '../../models/alert.model';
 import { SeverityLabelPipe } from '../../pipes/severity-label-pipe';
 import { AlertService } from '../../services/alert.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   imports: [
@@ -41,6 +42,7 @@ export class AlertDetailComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly dialog = inject(MatDialog);
   private readonly alertService = inject(AlertService);
+  readonly authService = inject(AuthService);
 
   readonly alert = signal<IAlert | null>(null);
   readonly loading = signal(true);
