@@ -1,10 +1,19 @@
 {
   "name": "siem-backend",
   "version": "1.0.0",
+<<<<<<< HEAD
   "description": "Mini SIEM REST API with Express and Swagger UI",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js"
+=======
+  "description": "Mini SIEM REST API (Node.js + Express + Swagger)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+>>>>>>> us6
   },
   "dependencies": {
     "cors": "^2.8.5",
