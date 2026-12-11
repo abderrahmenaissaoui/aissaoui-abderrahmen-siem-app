@@ -105,3 +105,49 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: Same Material modules, except imported in `NgModule` instead of standalone `imports`.
 - Common mistake: Forgetting to import the Material module (e.g. `MatButtonModule`) in the standalone component's `imports` array.
 - Exam question: Where do global Material themes go in an Angular project? -> In `src/styles.css` (or `angular.json` styles).
+
+
+## Signals & computed() / signaux & signal calculé (course: lessons/02-signals-why.md, 03, 04)
+- Where: frontend/src/app/services/alert.service.ts, frontend/src/app/pages/alerts/alerts.component.ts
+- In one sentence: A `signal()` holds a reactive value that notifies Angular when it changes, and `computed()` calculates a read-only value from other signals.
+- Real-life comparison: Like a box that rings a bell when you put a new number inside (`signal`), and a spreadsheet cell that updates its sum automatically (`computed`).
+- How it works here: `AlertService` stores `alerts`, `loading`, and `error` in signals; `AlertsComponent` uses `computed()` for `filteredAlerts` whenever filters change.
+- Old-style equivalent: Plain class properties + `ngOnChanges` or manual RxJS `BehaviorSubject` / `combineLatest`.
+- Common mistake: Forgetting `()` when reading a signal, or trying to call `.set()` on a `computed()` signal.
+- Exam question: Can you call `.set()` on a `computed()` signal? -> No, `computed()` is read-only.
+
+## Two-way binding ([(ngModel)]) / liaison bidirectionnelle (course: lessons/03-signals-create-read-write.md)
+- Where: frontend/src/app/pages/alerts/alerts.component.html
+- In one sentence: `[(ngModel)]` connects an input or select to a signal so typing updates the signal and changing the signal updates the input.
+- Real-life comparison: Like a two-way walkie-talkie between the screen input and the TypeScript variable.
+- How it works here: `[(ngModel)]="searchText"` and `[(ngModel)]="severityFilter"` update the filter signals immediately (with `FormsModule` imported).
+- Old-style equivalent: none (`[(ngModel)]` with `FormsModule` is the same, just bound to plain properties instead of signals).
+- Common mistake: Writing `[(ngModel)]="searchText()"` with parentheses, or forgetting to import `FormsModule`.
+- Exam question: Do you put `()` inside `[(ngModel)]="x"`? -> No, pass the signal itself without parentheses.
+
+## Services & HttpClient / services & client HTTP (not in the course)
+- Where: frontend/src/app/services/alert.service.ts, frontend/src/app/app.config.ts
+- In one sentence: An `@Injectable` service centralizes API calls using Angular's `HttpClient` so components stay focused on the UI.
+- Real-life comparison: Like a restaurant waiter who takes orders to the kitchen (backend) and brings food back to any table (component).
+- How it works here: `app.config.ts` enables `provideHttpClient()`, and `AlertService` calls `/api/alerts` endpoints and updates its signals.
+- Old-style equivalent: Importing `HttpClientModule` in `AppModule`.
+- Common mistake: Calling `http.get()` without `.subscribe()` (HTTP requests are lazy and do not run until subscribed).
+- Exam question: Where should `HttpClient` calls live in an Angular app? -> Inside an `@Injectable` service, not directly in components.
+
+## Component communication (@Input & @Output) (not in the course)
+- Where: frontend/src/app/components/alert-item/alert-item.component.ts, frontend/src/app/pages/alerts/alerts.component.html
+- In one sentence: `@Input()` lets a parent pass data down into a child component, and `@Output()` lets a child send events up to the parent.
+- Real-life comparison: Like passing a form to an assistant (`@Input`) and the assistant handing it back when they click "Done" (`@Output`).
+- How it works here: `AlertsComponent` passes `[alert]="alert"` to `<siem-alert-item>`, which emits `(view)` and `(remove)` with the alert ID.
+- Old-style equivalent: none (same in Angular 16 and 22).
+- Common mistake: Mutating an `@Input()` object directly in the child instead of emitting an `@Output()` event.
+- Exam question: Which decorator sends data from parent to child, and which sends events from child to parent? -> `@Input()` down, `@Output()` up.
+
+## Custom Pipe / pipe personnalisé (not in the course)
+- Where: frontend/src/app/pipes/severity-label-pipe.ts, frontend/src/app/components/alert-item/alert-item.component.html
+- In one sentence: A `@Pipe` transforms a raw value into a cleaner display string inside an HTML template using `|`.
+- Real-life comparison: Like a translator who turns `'critical'` into `'Critical'` before showing it on a badge.
+- How it works here: `SeverityLabelPipe` implements `PipeTransform` and formats `alert.severity | severityLabel` inside the Material chip.
+- Old-style equivalent: Same `@Pipe` class, declared in an `NgModule` instead of imported in a standalone component.
+- Common mistake: Forgetting to add the pipe class to the standalone component's `imports` array.
+- Exam question: What method must a custom pipe class implement? -> `transform(value, ...args)`.

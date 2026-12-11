@@ -1,15 +1,14 @@
 # HANDOFF - read this first
 Updated: 2026-12-11, Antigravity
-Branch: us7
-Last commit: 3b32988 US-007: add api config and placeholder route pages
+Branch: US8
+Last commit: 847fcb4 US-008: add SeverityLabelPipe and AlertItemComponent
 
 ## Current story
-US-008 - Alerts list (status: in progress)
+US-009 - Alert detail and workflow (status: in progress)
 
 ## Task checklist
-- [x] Enable HttpClient and create AlertService with signals
-- [x] Create SeverityLabelPipe and reusable AlertItemComponent (@Input/@Output)
-- [ ] Implement Alerts list page with computed() filters and states
+- [ ] Create ConfirmDialogComponent and register /alerts/:id route
+- [ ] Implement AlertDetailComponent (fields, notes, status workflow, reactive note form, delete dialog)
 
 ## Stories done
 - US-000 - Repo structure, Git, AI architecture, course summaries (by hand)
@@ -20,14 +19,15 @@ US-008 - Alerts list (status: in progress)
 - US-005 - Detection engine
 - US-006 - Statistics endpoint
 - US-007 - Application shell (2026-12-11)
+- US-008 - Alerts list (2026-12-11)
 
 ## Next story after the current one
-US-009 - Alert detail and workflow
+US-010 - Alert form
 
 ## Batch queue
 - US-007 (branch: us7) - done
-- US-008 (branch: US8) - in progress
-- US-009 (branch: US9) - queued
+- US-008 (branch: US8) - done
+- US-009 (branch: US9) - in progress
 - US-010 (branch: US10) - queued
 
 ## How to run
