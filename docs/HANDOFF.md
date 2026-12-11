@@ -8,7 +8,7 @@ US-007 - Application shell (status: in progress)
 
 ## Task checklist
 - [x] Install Angular Material and configure one global theme
-- [ ] Store API base URL in one place and generate placeholder feature pages
+- [x] Store API base URL in one place and generate placeholder feature pages
 - [ ] Build responsive Material layout shell and lazy-loaded routes
 
 ## Stories done
