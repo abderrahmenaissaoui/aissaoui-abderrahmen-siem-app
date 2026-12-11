@@ -21,6 +21,15 @@ Lessons available: docs/course/lessons/01 to 05 (template syntax, signals, routi
 
 ---
 
+## Suggested batches (for batch mode)
+| Batch | Stories | Theme |
+|---|---|---|
+| B1 | US-007 to US-010 | Frontend core: shell, alerts list, detail, form |
+| B2 | US-011 to US-013 | Logs, analyzer, dashboard |
+| B3 | US-014 to US-017 | Authentication, guards, interceptors |
+| B4 | US-018 to US-020 | Tests, Docker, documentation |
+US-021 and US-022 are optional and done on their own.
+
 ## Epic A - Foundation
 
 ### US-001 Course alignment and user model [M, S]

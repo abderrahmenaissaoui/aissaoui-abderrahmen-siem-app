@@ -47,6 +47,9 @@ US-007 - Application shell (status: not started)
 ## Next story after the current one
 US-008 - Alerts list
 
+## Batch queue
+- (none)
+
 ## How to run
 - Frontend: cd frontend, npm install, npm start (http://localhost:4200)
 - Backend: cd backend, npm install, npm start (http://localhost:5000/swagger)
