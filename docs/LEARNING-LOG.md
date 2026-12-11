@@ -98,7 +98,6 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Common mistake: Using `"ng"` as a prefix, which is reserved for Angular itself.
 - Exam question: Why should you never use `"ng"` as a component selector prefix? -> It is reserved for built-in Angular directives and components.
 
-<<<<<<< HEAD
 ## Lazy loading (loadComponent) / chargement paresseux (not in the course)
 - Where: frontend/src/app/app.routes.ts
 - In one sentence: `loadComponent` downloads a page's JavaScript only when the user actually visits that route.
@@ -171,7 +170,6 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: Same `@Pipe` class, declared in an `NgModule` instead of imported in a standalone component.
 - Common mistake: Forgetting to add the pipe class to the standalone component's `imports` array.
 - Exam question: What method must a custom pipe class implement? -> `transform(value, ...args)`.
-=======
 ## Unit test / test unitaire (course: structure.md section 2)
 - Where: frontend/src/app/app.spec.ts, frontend/src/app/pages/dashboard/dashboard.component.spec.ts
 - In one sentence: A unit test (`.spec.ts`) is automated code that checks whether a single component or method works as expected.
@@ -180,4 +178,3 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: none (same `.spec.ts` pattern).
 - Common mistake: Leaving default generated tests expecting `'Hello, <app-name>'` after changing `app.html`.
 - Exam question: What is the `.spec.ts` file created with a component? -> Its unit test file, used to test the component and its methods.
->>>>>>> origin/main

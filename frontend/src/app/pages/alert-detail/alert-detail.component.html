@@ -1,0 +1,127 @@
+<section class="detail-page">
+  <div class="top-bar">
+    <a mat-button routerLink="/alerts">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      Back to Alerts
+    </a>
+  </div>
+
+  @if (loading()) {
+    <div class="state-box">
+      <mat-spinner diameter="36" />
+      <p>Loading alert details...</p>
+    </div>
+  } @else if (notFound()) {
+    <mat-card class="state-box" appearance="outlined">
+      <h2>Alert Not Found</h2>
+      <p>No alert exists with that ID.</p>
+      <a mat-flat-button color="primary" routerLink="/alerts">Return to Alerts</a>
+    </mat-card>
+  } @else if (alert(); as current) {
+    @if (error()) {
+      <p class="error-banner">{{ error() }}</p>
+    }
+
+    <mat-card appearance="outlined">
+      <mat-card-header class="detail-header">
+        <mat-card-title>Alert #{{ current.id }} — {{ current.attackType }}</mat-card-title>
+        <mat-card-subtitle>{{ current.timestamp | date: 'medium' }}</mat-card-subtitle>
+        <span class="spacer"></span>
+        <mat-chip-set>
+          <mat-chip highlighted>{{ current.severity | severityLabel }}</mat-chip>
+          <mat-chip>{{ current.status }}</mat-chip>
+        </mat-chip-set>
+      </mat-card-header>
+
+      <mat-card-content class="detail-grid">
+        <div><strong>Source IP:</strong> {{ current.ip }}</div>
+        <div><strong>Severity:</strong> {{ current.severity | severityLabel }}</div>
+        <div><strong>Status:</strong> {{ current.status }}</div>
+        <div><strong>Timestamp:</strong> {{ current.timestamp | date: 'medium' }}</div>
+        <div class="full-row">
+          <strong>Description:</strong>
+          <p>{{ current.description }}</p>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions class="detail-actions">
+        @if (nextStatus(); as target) {
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            [disabled]="saving()"
+            (click)="advanceStatus()"
+          >
+            @if (target === 'investigating') {
+              Start Investigating
+            } @else {
+              Mark Resolved
+            }
+          </button>
+        }
+        <a mat-stroked-button [routerLink]="['/alerts', current.id, 'edit']">
+          <mat-icon aria-hidden="true">edit</mat-icon>
+          Edit
+        </a>
+        <button
+          mat-stroked-button
+          color="warn"
+          type="button"
+          [disabled]="saving()"
+          (click)="confirmDelete()"
+        >
+          <mat-icon aria-hidden="true">delete</mat-icon>
+          Delete
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Investigation Notes ({{ current.notes.length }})</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        @if (current.notes.length === 0) {
+          <p class="muted">No investigation notes yet.</p>
+        } @else {
+          <mat-list>
+            @for (note of current.notes; track $index) {
+              <mat-list-item>
+                <mat-icon matListItemIcon aria-hidden="true">notes</mat-icon>
+                <span matListItemTitle>{{ $index + 1 }}. {{ note }}</span>
+              </mat-list-item>
+            }
+          </mat-list>
+        }
+
+        <form [formGroup]="noteForm" (ngSubmit)="submitNote()" class="note-form">
+          <mat-form-field appearance="outline" class="note-field">
+            <mat-label>Add investigation note</mat-label>
+            <input
+              matInput
+              formControlName="note"
+              placeholder="Write at least 3 characters..."
+            />
+            @if (noteForm.controls.note.hasError('required') && noteForm.controls.note.touched) {
+              <mat-error>Note is required.</mat-error>
+            }
+            @if (noteForm.controls.note.hasError('minlength') && noteForm.controls.note.touched) {
+              <mat-error>Note must be at least 3 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            [disabled]="noteForm.invalid || saving()"
+          >
+            Add Note
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>
