@@ -1,9 +1,11 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '..', '..', '.env') });
+
 const app = require('./app');
 
-const PORT = process.env.PORT || 5000;
+const port = Number(process.env.PORT) || 5000;
 
-app.listen(PORT, () => {
-  console.log(`SIEM API listening on http://localhost:${PORT}`);
-  console.log(`Swagger UI available at http://localhost:${PORT}/swagger`);
+app.listen(port, () => {
+  console.log(`Mini SIEM backend listening on http://localhost:${port}`);
+  console.log(`Swagger UI available at http://localhost:${port}/swagger`);
 });
