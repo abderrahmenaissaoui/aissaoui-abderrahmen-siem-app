@@ -7,7 +7,7 @@ Last commit: 3b32988 US-007: add api config and placeholder route pages
 US-008 - Alerts list (status: in progress)
 
 ## Task checklist
-- [ ] Enable HttpClient and create AlertService with signals
+- [x] Enable HttpClient and create AlertService with signals
 - [ ] Create SeverityLabelPipe and reusable AlertItemComponent (@Input/@Output)
 - [ ] Implement Alerts list page with computed() filters and states
 
