@@ -3,7 +3,7 @@
 Web application to record suspicious security events, analyze server logs, and track security alerts until resolved.
 
 ## Prerequisites
-- **Node.js 22+** and **npm** (for local development)
+- **Node.js 22.13+** and **npm** (for local development; the database uses Node's built-in `node:sqlite`)
 - **Docker** and **Docker Compose** (for one-command startup)
 
 ## Quick Start (Docker)
@@ -14,8 +14,13 @@ docker compose up --build
 - **Backend API**: `http://localhost:5000/api/health`
 - **Swagger UI**: `http://localhost:5000/swagger`
 
+## Database (SQLite, persistent)
+Alerts, log entries and users are stored in a SQLite file. With Docker it lives in the named volume `siem-data`, so your data survives `docker compose down` and rebuilds. Demo data is inserted only the first time (empty database).
+- Reset to the demo data: `docker compose down -v` then `docker compose up --build` (`-v` deletes the volume).
+- Local run: the file is `backend/data/siem.db` (git-ignored). Change it with `DB_PATH` in `.env`.
+
 ## Local Development (without Docker)
-Copy `.env.example` to `.env` at the repository root (optional; defaults to `PORT=5000`, `AUTH_REQUIRED=true`).
+Copy `.env.example` to `.env` at the repository root (optional; defaults to `PORT=5000`, `AUTH_REQUIRED=true`, `DB_PATH=backend/data/siem.db`).
 
 **Backend**:
 ```bash
@@ -48,7 +53,7 @@ Interactive API documentation is available at `http://localhost:5000/swagger`.
 ![Swagger UI](docs/swagger-screenshot.png)
 
 ## Tests
-- Backend unit tests: `cd backend && npm test`
+- Backend unit tests (use an in-memory database, your data is untouched): `cd backend && npm test`
 - Frontend unit tests: `cd frontend && npm test -- --watch=false`
 
 ## AI Tools & External Sources

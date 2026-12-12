@@ -1,5 +1,5 @@
 const express = require('express');
-const { seedUsers, toPublicUser } = require('../data/seed-users');
+const userRepository = require('../repositories/user.repository');
 const { getJwtSecret, requireAuth } = require('../middleware/auth.middleware');
 const { signJwt, verifyPassword } = require('../utils/auth.crypto');
 
@@ -39,12 +39,12 @@ router.post('/login', (req, res) => {
     return res.status(400).json({ error: 'username and password are required.' });
   }
 
-  const user = seedUsers.find((u) => u.username === username.trim());
+  const user = userRepository.findByUsername(username.trim());
   if (!user || !verifyPassword(password, user.passwordHash)) {
     return res.status(401).json({ error: 'Invalid username or password.' });
   }
 
-  const publicUser = toPublicUser(user);
+  const publicUser = userRepository.toPublicUser(user);
   const token = signJwt(publicUser, getJwtSecret());
   return res.json({ token, user: publicUser });
 });

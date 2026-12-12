@@ -1,2 +1,6 @@
 .env
 node_modules/
+# SQLite database files (US-021)
+backend/data/
+*.db
+*.db-*

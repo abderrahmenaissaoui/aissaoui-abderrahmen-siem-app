@@ -1,8 +1,6 @@
-@'
 # LEARNING LOG (append only)
 Written by the AI after each step, in simple language. One entry per Angular concept, with the files where it appears.
 Each entry has: a definition, a real-life comparison, how it works here, the old-style equivalent, a common mistake and a likely exam question.
-'@ | Set-Content docs\LEARNING-LOG.md -Encoding utf8
 
 
 ## Interface / interface (modèle de données) (course: lessons/01-template-syntax.md)
@@ -254,3 +252,21 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: Class implementing `HttpInterceptor` registered with `HTTP_INTERCEPTORS` multi-provider.
 - Common mistake: Forgetting `withInterceptors([...])` inside `provideHttpClient(...)` in `app.config.ts`.
 - Exam question: Where are functional HTTP interceptors registered in standalone Angular? -> Inside `provideHttpClient(withInterceptors([...]))` in `app.config.ts`.
+
+## Repository + SQL database / dépôt de données + base de données SQL (not in the course)
+- Where: backend/src/db/database.js, backend/src/db/seed.js, backend/src/repositories/*.js
+- In one sentence: A database stores data in a file that survives restarts, and a repository is the only module that talks to it.
+- Real-life comparison: The database is a filing cabinet in a locked room; the repository is the clerk. Everyone asks the clerk, nobody opens the cabinet.
+- How it works here: Routes call `alertRepository.findAll()` exactly as before. Inside, the repository now runs SQL (`SELECT`, `INSERT`...) on SQLite instead of editing a JavaScript array.
+- Old-style equivalent: the in-memory array `let alerts = [...]` (data lost at every restart).
+- Common mistake: Building SQL by gluing user text into a string. Use `?` placeholders so the input can never become a command.
+- Exam question: Why did replacing the array by a database not change the routes? -> The routes only use the repository's functions; only the inside of the repository changed.
+
+## Docker volume / volume Docker (not in the course)
+- Where: docker-compose.yml, backend/Dockerfile
+- In one sentence: A volume is a storage space managed by Docker that outlives the container.
+- Real-life comparison: A USB stick plugged into a computer: you can replace the computer and keep the files.
+- How it works here: The volume `siem-data` is mounted on `/data` in the backend container, where `siem.db` is saved.
+- Old-style equivalent: none (without a volume, the data is deleted with the container).
+- Common mistake: Running `docker compose down -v` and being surprised that the data is gone (`-v` deletes volumes).
+- Exam question: Where is the data kept when the backend container is rebuilt? -> In the `siem-data` volume.
