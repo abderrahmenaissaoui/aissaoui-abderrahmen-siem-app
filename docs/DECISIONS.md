@@ -29,3 +29,8 @@
 | 23 | SQL always uses `?` placeholders; CHECK constraints repeat the allowed values (2026-12-12) | User input never becomes SQL text (SQL injection protection, fitting for a security app), and the database refuses invalid values even if the API is bypassed |
 | 24 | Backend container runs as the non-root `node` user, with a healthcheck; frontend waits for it (2026-12-12) | Least privilege, and the app only opens once the API answers `/api/health` |
 | 25 | Tests use `DB_PATH=:memory:` through `tests/setup.js` (2026-12-12) | Tests never touch the real database file and stay fast |
+| 26 | Visual identity "Night Watch": ink navy + warm paper, orange-pink-violet aurora, radar motif; light and dark themes (2026-12-12) | A security tool should feel alive, not like a default Material template. Material tokens (`--mat-sys-*`) are overridden in `styles.css`, so every Material component follows the palette |
+| 27 | Fonts and icons are self-hosted through npm (@fontsource-variable/*, material-icons), no Google Fonts link (2026-12-12) | Works offline and in Docker, faster, no third-party request |
+| 28 | Log stream sorted newest first by event time, then id (user request) (2026-12-12) | A log viewer must show the latest events first; a sort control allows oldest first |
+| 29 | Build budgets raised: initial warning 600 kB, component style warning 7 kB (2026-12-12) | Self-hosted font CSS and the richer design pass the old limits by a few hundred bytes; the error limits (1 MB / 8 kB) are unchanged |
+| 30 | Alert form uses radio "pills" for attack type, severity and status instead of dropdowns (2026-12-12) | Fewer clicks, every option visible; still reactive-form controls with the same validators. Native radio inputs keep keyboard and screen-reader support |

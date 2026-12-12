@@ -1,34 +1,41 @@
-<mat-card class="alert-card" appearance="outlined">
-  <mat-card-header class="alert-header">
-    <mat-card-title>{{ alert.attackType }}</mat-card-title>
-    <mat-card-subtitle>
-      IP: <strong>{{ alert.ip }}</strong> · {{ alert.timestamp | date: 'short' }}
-    </mat-card-subtitle>
-    <span class="spacer"></span>
-    <mat-chip-set aria-label="Alert severity and status">
-      <mat-chip [class]="'severity-chip severity-' + alert.severity" highlighted>
-        {{ alert.severity | severityLabel }}
-      </mat-chip>
-      <mat-chip [class]="'status-chip status-' + alert.status">
-        {{ alert.status }}
-      </mat-chip>
-    </mat-chip-set>
-  </mat-card-header>
+<article [class]="'card sev-' + alert.severity">
+  <span class="type-icon" aria-hidden="true">
+    <mat-icon>{{ typeIcon }}</mat-icon>
+  </span>
 
-  <mat-card-content class="alert-body">
-    <p>{{ alert.description }}</p>
-  </mat-card-content>
+  <div class="body">
+    <div class="top">
+      <h3 class="title">{{ alert.attackType }}</h3>
+      <span class="tag" [class]="'tag tag--' + alert.severity">{{ alert.severity | severityLabel }}</span>
+      <span class="tag" [class]="'tag tag--' + alert.status">{{ alert.status }}</span>
+    </div>
 
-  <mat-card-actions align="end">
-    <button mat-button color="primary" type="button" (click)="view.emit(alert.id)">
+    <p class="meta">
+      <span class="id">#{{ alert.id }}</span>
+      <span class="ip mono">{{ alert.ip }}</span>
+      <time [attr.datetime]="alert.timestamp" [title]="alert.timestamp | date: 'medium'">
+        {{ alert.timestamp | timeAgo }}
+      </time>
+    </p>
+
+    <p class="desc">{{ alert.description }}</p>
+  </div>
+
+  <div class="actions">
+    <button mat-stroked-button type="button" (click)="view.emit(alert.id)">
       <mat-icon aria-hidden="true">visibility</mat-icon>
       View
     </button>
     @if (authService.isAdmin()) {
-      <button mat-button color="warn" type="button" (click)="remove.emit(alert.id)">
-        <mat-icon aria-hidden="true">delete</mat-icon>
-        Delete
+      <button
+        mat-icon-button
+        type="button"
+        class="danger"
+        [attr.aria-label]="'Delete alert ' + alert.id"
+        (click)="remove.emit(alert.id)"
+      >
+        <mat-icon>delete</mat-icon>
       </button>
     }
-  </mat-card-actions>
-</mat-card>
+  </div>
+</article>

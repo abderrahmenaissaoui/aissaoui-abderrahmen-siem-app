@@ -2,14 +2,13 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AlertStatus, AttackType, Severity } from '../../models/alert.model';
+import { SeverityLabelPipe } from '../../pipes/severity-label-pipe';
 import { AlertService } from '../../services/alert.service';
 import { ipAddressValidator } from '../../validators/custom-validators';
 
@@ -18,12 +17,11 @@ import { ipAddressValidator } from '../../validators/custom-validators';
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,
-    MatCardModule,
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
     MatProgressSpinnerModule,
-    MatSelectModule,
+    SeverityLabelPipe,
   ],
   selector: 'siem-alert-form',
   styleUrl: './alert-form.component.css',
@@ -39,6 +37,12 @@ export class AlertFormComponent implements OnInit {
   readonly attackTypes: AttackType[] = ['Brute Force', 'SQL Injection', 'Suspicious Login'];
   readonly severities: Severity[] = ['low', 'medium', 'high', 'critical'];
   readonly statuses: AlertStatus[] = ['open', 'investigating', 'resolved'];
+
+  readonly typeIcons: Record<AttackType, string> = {
+    'Brute Force': 'password',
+    'SQL Injection': 'storage',
+    'Suspicious Login': 'person_search',
+  };
 
   readonly editId = signal<number | null>(null);
   readonly loading = signal(false);

@@ -1,10 +1,14 @@
-<h2 mat-dialog-title>{{ data.title }}</h2>
+<div class="dialog-head">
+  <span class="warn-icon" aria-hidden="true"><mat-icon>warning</mat-icon></span>
+  <h2 mat-dialog-title>{{ data.title }}</h2>
+</div>
 <mat-dialog-content>
-  <p>{{ data.message }}</p>
+  <p class="message">{{ data.message }}</p>
+  <p class="hint">This cannot be undone.</p>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-button type="button" (click)="dialogRef.close(false)">Cancel</button>
-  <button mat-flat-button color="warn" type="button" (click)="dialogRef.close(true)">
+  <button mat-stroked-button type="button" (click)="dialogRef.close(false)">Keep it</button>
+  <button mat-flat-button class="danger-btn" type="button" cdkFocusInitial (click)="dialogRef.close(true)">
     {{ data.confirmLabel || 'Delete' }}
   </button>
 </mat-dialog-actions>

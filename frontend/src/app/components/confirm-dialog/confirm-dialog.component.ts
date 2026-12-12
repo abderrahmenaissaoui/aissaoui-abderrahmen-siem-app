@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 export interface IConfirmDialogData {
@@ -9,7 +10,7 @@ export interface IConfirmDialogData {
 }
 
 @Component({
-  imports: [MatDialogModule, MatButtonModule],
+  imports: [MatDialogModule, MatButtonModule, MatIconModule],
   selector: 'siem-confirm-dialog',
   styleUrl: './confirm-dialog.component.css',
   templateUrl: './confirm-dialog.component.html',

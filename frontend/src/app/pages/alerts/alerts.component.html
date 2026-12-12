@@ -1,74 +1,95 @@
-<section class="alerts-page">
-  <header class="page-header">
+<section class="page">
+  <header class="page-head">
     <div>
-      <h2>Security Alerts</h2>
-      <p class="subtitle">Browse, filter, and investigate detected security incidents.</p>
+      <p class="eyebrow">Incident queue</p>
+      <h1 class="page-title">Alerts</h1>
+      <p class="lede">Browse, filter and investigate detected incidents until each one is resolved.</p>
     </div>
-    <a mat-flat-button color="primary" routerLink="/alerts/new">
+    <a mat-flat-button routerLink="/alerts/new">
       <mat-icon aria-hidden="true">add</mat-icon>
-      New Alert
+      New alert
     </a>
   </header>
 
-  <div class="filters-bar">
-    <mat-form-field appearance="outline" class="filter-field">
-      <mat-label>Search IP or description</mat-label>
-      <input
-        matInput
-        type="text"
-        [(ngModel)]="searchText"
-        placeholder="e.g. 45.12.8.9 or SSH"
-      />
-    </mat-form-field>
+  <div class="toolbar">
+    <label class="field-search">
+      <mat-icon aria-hidden="true">search</mat-icon>
+      <span class="sr-only">Search alerts by IP, type or description</span>
+      <input type="search" [(ngModel)]="searchText" placeholder="Search IP, type or description…" />
+    </label>
 
-    <mat-form-field appearance="outline" class="filter-field">
-      <mat-label>Severity</mat-label>
-      <mat-select [(ngModel)]="severityFilter">
-        <mat-option value="">All severities</mat-option>
-        <mat-option value="low">Low</mat-option>
-        <mat-option value="medium">Medium</mat-option>
-        <mat-option value="high">High</mat-option>
-        <mat-option value="critical">Critical</mat-option>
-      </mat-select>
-    </mat-form-field>
+    <label>
+      <span class="sr-only">Severity</span>
+      <select class="select-pill" [(ngModel)]="severityFilter">
+        <option value="">All severities</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </label>
 
-    <mat-form-field appearance="outline" class="filter-field">
-      <mat-label>Status</mat-label>
-      <mat-select [(ngModel)]="statusFilter">
-        <mat-option value="">All statuses</mat-option>
-        <mat-option value="open">Open</mat-option>
-        <mat-option value="investigating">Investigating</mat-option>
-        <mat-option value="resolved">Resolved</mat-option>
-      </mat-select>
-    </mat-form-field>
-
-    <button mat-stroked-button type="button" (click)="clearFilters()">Reset</button>
+    <label>
+      <span class="sr-only">Sort by</span>
+      <select class="select-pill" [(ngModel)]="sort">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="severity">Most severe first</option>
+      </select>
+    </label>
   </div>
 
-  @if (alertService.loading()) {
-    <div class="state-box">
+  <div class="tabs-row">
+    <div class="segmented" role="group" aria-label="Filter by status">
+      @for (tab of statusTabs; track tab.value) {
+        <button type="button" [attr.aria-pressed]="statusFilter() === tab.value" (click)="statusFilter.set(tab.value)">
+          {{ tab.label }}
+          <span class="count">{{ statusCounts()[tab.value || ''] }}</span>
+        </button>
+      }
+    </div>
+    @if (hasFilters()) {
+      <button mat-button type="button" (click)="clearFilters()">
+        <mat-icon aria-hidden="true">filter_alt_off</mat-icon>
+        Clear filters
+      </button>
+    }
+  </div>
+
+  @if (alertService.loading() && alertService.alerts().length === 0) {
+    <div class="state" role="status">
       <mat-spinner diameter="36" />
-      <p>Loading alerts...</p>
+      <p>Loading alerts…</p>
     </div>
   } @else if (alertService.error()) {
-    <div class="state-box error-box">
+    <div class="state state--error" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <strong>We could not load the alerts</strong>
       <p>{{ alertService.error() }}</p>
-      <button mat-stroked-button color="primary" type="button" (click)="alertService.loadAlerts()">
-        Retry
-      </button>
+      <button mat-flat-button type="button" (click)="alertService.loadAlerts()">Try again</button>
+    </div>
+  } @else if (alertService.alerts().length === 0) {
+    <div class="state">
+      <mat-icon aria-hidden="true">verified_user</mat-icon>
+      <strong>No alerts yet</strong>
+      <p>Import some logs and run the analyzer, or create an alert by hand.</p>
+      <a mat-flat-button routerLink="/analyzer">Open the analyzer</a>
     </div>
   } @else if (filteredAlerts().length === 0) {
-    <div class="state-box">
-      <p>No alerts match the current filters.</p>
+    <div class="state">
+      <mat-icon aria-hidden="true">search_off</mat-icon>
+      <strong>Nothing matches these filters</strong>
+      <p>Try a different word or clear the filters.</p>
+      <button mat-stroked-button type="button" (click)="clearFilters()">Clear filters</button>
     </div>
   } @else {
-    <p class="results-count">Showing {{ filteredAlerts().length }} alert(s)</p>
-    @for (alert of filteredAlerts(); track alert.id) {
-      <siem-alert-item
-        [alert]="alert"
-        (view)="onViewAlert($event)"
-        (remove)="onDeleteAlert($event)"
-      />
-    }
+    <p class="results" aria-live="polite">
+      Showing <strong>{{ filteredAlerts().length }}</strong> of {{ alertService.alerts().length }} alerts
+    </p>
+    <div class="list">
+      @for (alert of filteredAlerts(); track alert.id) {
+        <siem-alert-item [alert]="alert" (view)="onViewAlert($event)" (remove)="onDeleteAlert($event)" />
+      }
+    </div>
   }
 </section>

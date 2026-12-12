@@ -14,6 +14,13 @@ docker compose up --build
 - **Backend API**: `http://localhost:5000/api/health`
 - **Swagger UI**: `http://localhost:5000/swagger`
 
+## Design and user experience
+- **Identity "Night Watch":** ink-navy sidebar, warm paper background, orange-pink-violet accent, radar motif. Light and dark themes (toggle in the sidebar, remembered, follows the system by default).
+- **Logs:** newest events first (sort can be reversed), grouped by day, a "NEW" badge on entries you just added, "Show more" paging.
+- **Alerts:** status tabs with counts, search, severity filter, sort, delete confirmation, a progress stepper on the detail page and confirmation messages after each action.
+- **Accessibility:** skip link, visible focus rings, labelled controls, `prefers-reduced-motion` respected, one page title per route.
+- **Self-hosted fonts and icons** (npm packages): no request to Google, works offline and in Docker.
+
 ## Database (SQLite, persistent)
 Alerts, log entries and users are stored in a SQLite file. With Docker it lives in the named volume `siem-data`, so your data survives `docker compose down` and rebuilds. Demo data is inserted only the first time (empty database).
 - Reset to the demo data: `docker compose down -v` then `docker compose up --build` (`-v` deletes the volume).

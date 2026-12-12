@@ -1,28 +1,24 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatListModule } from '@angular/material/list';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { AlertService, IAnalysisResult } from '../../services/alert.service';
 import { ILogImportResult, LogService } from '../../services/log.service';
 
+const SAMPLE_LINES = [
+  '2026-10-24 22:10:00 LOGIN_FAILED user=admin ip=45.99.1.2',
+  '2026-10-24 22:10:30 LOGIN_FAILED user=admin ip=45.99.1.2',
+  '2026-10-24 22:11:00 LOGIN_FAILED user=admin ip=45.99.1.2',
+  '2026-10-24 22:11:30 LOGIN_FAILED user=admin ip=45.99.1.2',
+  '2026-10-24 22:12:00 LOGIN_FAILED user=admin ip=45.99.1.2',
+  "2026-10-24 22:13:00 REQUEST url=/api/users?id=1' OR 1=1-- ip=45.99.1.3",
+].join('\n');
+
 @Component({
-  imports: [
-    FormsModule,
-    RouterLink,
-    MatButtonModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatListModule,
-    MatProgressSpinnerModule,
-  ],
+  imports: [FormsModule, RouterLink, MatButtonModule, MatIconModule, MatProgressSpinnerModule],
   selector: 'siem-analyzer',
   styleUrl: './analyzer.component.css',
   templateUrl: './analyzer.component.html',
@@ -30,23 +26,39 @@ import { ILogImportResult, LogService } from '../../services/log.service';
 export class AnalyzerComponent {
   private readonly logService = inject(LogService);
   private readonly alertService = inject(AlertService);
+  private readonly snackBar = inject(MatSnackBar);
 
-  readonly rawLines = signal(
-    [
-      '2026-10-24 22:10:00 LOGIN_FAILED user=admin ip=45.99.1.2',
-      '2026-10-24 22:10:30 LOGIN_FAILED user=admin ip=45.99.1.2',
-      '2026-10-24 22:11:00 LOGIN_FAILED user=admin ip=45.99.1.2',
-      '2026-10-24 22:11:30 LOGIN_FAILED user=admin ip=45.99.1.2',
-      '2026-10-24 22:12:00 LOGIN_FAILED user=admin ip=45.99.1.2',
-      "2026-10-24 22:13:00 REQUEST url=/api/users?id=1' OR 1=1-- ip=45.99.1.3",
-    ].join('\n')
-  );
+  readonly rawLines = signal(SAMPLE_LINES);
 
   readonly importing = signal(false);
   readonly analyzing = signal(false);
   readonly error = signal<string | null>(null);
   readonly importResult = signal<ILogImportResult | null>(null);
   readonly analysisResult = signal<IAnalysisResult | null>(null);
+
+  /** Number of non-empty lines in the text area. */
+  readonly lineCount = computed(
+    () => this.rawLines().split('\n').filter((line) => line.trim().length > 0).length
+  );
+
+  /** One entry per detection rule, with the number of alerts it created. */
+  readonly rules = computed(() => {
+    const by = this.analysisResult()?.byRule;
+    return [
+      { name: 'Brute force', hint: '5+ failed logins from one IP', icon: 'password', count: by?.bruteForce ?? 0 },
+      { name: 'SQL injection', hint: 'SQL keywords inside request URLs', icon: 'storage', count: by?.sqlInjection ?? 0 },
+      { name: 'Suspicious login', hint: 'A success right after failures', icon: 'person_search', count: by?.suspiciousLogin ?? 0 },
+    ];
+  });
+
+  loadSample(): void {
+    this.rawLines.set(SAMPLE_LINES);
+  }
+
+  clear(): void {
+    this.rawLines.set('');
+    this.importResult.set(null);
+  }
 
   onImport(): void {
     const text = this.rawLines().trim();
@@ -62,6 +74,11 @@ export class AnalyzerComponent {
       next: (res) => {
         this.importResult.set(res);
         this.importing.set(false);
+        this.snackBar.open(
+          `Imported ${res.imported.length} line(s), rejected ${res.rejected.length}.`,
+          'OK',
+          { duration: 3500 }
+        );
       },
       error: (err) => {
         this.error.set(err?.error?.error || 'Could not import log lines.');

@@ -1,26 +1,37 @@
-<section class="users-page">
-  <h2>User Management</h2>
-  <p class="subtitle">Admin-only list of registered SIEM accounts.</p>
+<section class="page">
+  <header>
+    <p class="eyebrow">Administration</p>
+    <h1 class="page-title">Users</h1>
+    <p class="lede">Admin-only list of the accounts that can sign in to Mini SIEM.</p>
+  </header>
 
   @if (loading()) {
-    <div class="state-box">
+    <div class="state" role="status">
       <mat-spinner diameter="36" />
-      <p>Loading users...</p>
+      <p>Loading users…</p>
     </div>
   } @else if (error()) {
-    <p class="error-banner">{{ error() }}</p>
+    <div class="state state--error" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <strong>{{ error() }}</strong>
+    </div>
+  } @else if (users().length === 0) {
+    <div class="state">
+      <mat-icon aria-hidden="true">group_off</mat-icon>
+      <strong>No users found</strong>
+    </div>
   } @else {
-    <mat-card appearance="outlined">
-      <mat-list>
-        @for (user of users(); track user.id) {
-          <mat-list-item>
-            <mat-icon matListItemIcon aria-hidden="true">person</mat-icon>
-            <span matListItemTitle>{{ user.username }}</span>
-            <span matListItemLine>ID: {{ user.id }}</span>
-            <mat-chip matListItemMeta highlighted>{{ user.role }}</mat-chip>
-          </mat-list-item>
-        }
-      </mat-list>
-    </mat-card>
+    <ul class="grid">
+      @for (user of users(); track user.id) {
+        <li class="card">
+          <span class="avatar" aria-hidden="true">{{ user.username.charAt(0) }}</span>
+          <div class="info">
+            <strong class="name">{{ user.username }}</strong>
+            <span class="hint">{{ roleHints[user.role] }}</span>
+          </div>
+          <span class="role" [class.admin]="user.role === 'admin'">{{ user.role }}</span>
+        </li>
+      }
+    </ul>
   }
 </section>

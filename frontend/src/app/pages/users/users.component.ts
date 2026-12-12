@@ -1,18 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
-import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { IUser } from '../../models/user.model';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
   imports: [
-    MatCardModule,
-    MatChipsModule,
     MatIconModule,
-    MatListModule,
     MatProgressSpinnerModule,
   ],
   selector: 'siem-users',
@@ -21,6 +15,11 @@ import { AuthService } from '../../services/auth.service';
 })
 export class UsersComponent implements OnInit {
   private readonly authService = inject(AuthService);
+
+  readonly roleHints: Record<string, string> = {
+    admin: 'Manages alerts, logs and users',
+    analyst: 'Investigates alerts and adds notes',
+  };
 
   readonly users = signal<IUser[]>([]);
   readonly loading = signal(true);
