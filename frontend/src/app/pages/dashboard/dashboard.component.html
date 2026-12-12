@@ -1,127 +1,189 @@
-<section class="dashboard-page">
-  <header class="page-header">
-    <div>
-      <h2>Security Dashboard</h2>
-      <p class="subtitle">Real-time overview derived from active SIEM alerts.</p>
+<section class="page">
+  <header class="hero" [class]="'hero tone-' + threatLevel().tone">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Security overview</p>
+      <h1 class="hero-title">
+        {{ greeting() }}, {{ authService.currentUser()?.username }}.
+      </h1>
+      <p class="hero-lede">{{ headline() }}</p>
+      <div class="hero-actions">
+        <a mat-flat-button class="btn-light" routerLink="/analyzer">
+          <mat-icon aria-hidden="true">radar</mat-icon>
+          Run the analyzer
+        </a>
+        <a mat-stroked-button class="btn-ghost" routerLink="/alerts/new">
+          <mat-icon aria-hidden="true">add</mat-icon>
+          New alert
+        </a>
+      </div>
     </div>
-    <a mat-stroked-button color="primary" routerLink="/analyzer">
-      <mat-icon aria-hidden="true">manage_search</mat-icon>
-      Run Log Analyzer
-    </a>
+
+    <div class="gauge" role="img" [attr.aria-label]="'Threat level: ' + threatLevel().label">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="gauge-track" cx="60" cy="60" r="52" pathLength="100" />
+        <circle
+          class="gauge-fill"
+          cx="60"
+          cy="60"
+          r="52"
+          pathLength="100"
+          [attr.stroke-dasharray]="threatPercent() + ' 100'"
+        />
+      </svg>
+      <div class="gauge-text">
+        <span class="gauge-caption">Threat level</span>
+        <strong>{{ threatLevel().label }}</strong>
+      </div>
+    </div>
   </header>
 
-  @if (alertService.loading()) {
-    <div class="state-box">
+  @if (alertService.loading() && totalAlerts() === 0) {
+    <div class="state" role="status">
       <mat-spinner diameter="36" />
-      <p>Loading dashboard...</p>
+      <p>Loading the dashboard…</p>
     </div>
   } @else if (alertService.error()) {
-    <div class="state-box error-box">
+    <div class="state state--error" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <strong>We could not load your alerts</strong>
       <p>{{ alertService.error() }}</p>
-      <button mat-stroked-button color="primary" type="button" (click)="alertService.loadAlerts()">
-        Retry
-      </button>
+      <button mat-flat-button type="button" (click)="alertService.loadAlerts()">Try again</button>
     </div>
   } @else {
-    <div class="kpi-grid">
-      <mat-card appearance="outlined" class="kpi-card">
-        <mat-card-content>
-          <div class="kpi-label">Total Alerts</div>
-          <div class="kpi-value">{{ totalAlerts() }}</div>
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card appearance="outlined" class="kpi-card">
-        <mat-card-content>
-          <div class="kpi-label">Open Alerts</div>
-          <div class="kpi-value kpi-open">{{ openAlerts() }}</div>
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card appearance="outlined" class="kpi-card">
-        <mat-card-content>
-          <div class="kpi-label">Critical Alerts</div>
-          <div class="kpi-value kpi-critical">{{ criticalAlerts() }}</div>
-        </mat-card-content>
-      </mat-card>
+    <div class="kpis">
+      <article class="kpi">
+        <mat-icon aria-hidden="true">notifications</mat-icon>
+        <span class="kpi-label">Total alerts</span>
+        <strong class="kpi-value">{{ totalAlerts() }}</strong>
+      </article>
+      <article class="kpi kpi--open">
+        <mat-icon aria-hidden="true">mark_email_unread</mat-icon>
+        <span class="kpi-label">Open</span>
+        <strong class="kpi-value">{{ openAlerts() }}</strong>
+      </article>
+      <article class="kpi kpi--critical">
+        <mat-icon aria-hidden="true">local_fire_department</mat-icon>
+        <span class="kpi-label">Critical, unresolved</span>
+        <strong class="kpi-value">{{ criticalAlerts() }}</strong>
+      </article>
+      <article class="kpi kpi--resolved">
+        <mat-icon aria-hidden="true">task_alt</mat-icon>
+        <span class="kpi-label">Resolved</span>
+        <strong class="kpi-value">{{ resolvedPercent() }}<small>%</small></strong>
+      </article>
     </div>
 
-    <div class="panels-grid">
-      <mat-card appearance="outlined">
-        <mat-card-header>
-          <mat-card-title>Alerts by Severity</mat-card-title>
-          <mat-card-subtitle>Click a row to filter recent alerts</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content class="bars-list">
-          @for (bar of severityBars(); track bar.level) {
-            <button
-              type="button"
-              class="bar-row"
-              [class.selected]="selectedSeverity() === bar.level"
-              (click)="toggleSeverity(bar.level)"
-            >
-              <span class="bar-label">{{ bar.level | severityLabel }}</span>
-              <span class="bar-track">
-                <span class="bar-fill" [class]="'bar-' + bar.level" [style.width.%]="bar.percent"></span>
-              </span>
-              <span class="bar-count">{{ bar.count }}</span>
-            </button>
-          }
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card appearance="outlined">
-        <mat-card-header>
-          <mat-card-title>Top 5 Attacking IPs</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          @if (topIps().length === 0) {
-            <p class="muted">No attacking IPs recorded yet.</p>
-          } @else {
-            <mat-list>
-              @for (item of topIps(); track item.ip) {
-                <mat-list-item>
-                  <mat-icon matListItemIcon aria-hidden="true">lan</mat-icon>
-                  <span matListItemTitle>{{ item.ip }}</span>
-                  <span matListItemMeta>{{ item.count }} alert(s)</span>
-                </mat-list-item>
-              }
-            </mat-list>
-          }
-        </mat-card-content>
-      </mat-card>
-    </div>
-
-    <mat-card appearance="outlined">
-      <mat-card-header>
-        <mat-card-title>
-          5 Most Recent Alerts
-          @if (selectedSeverity(); as sev) {
-            ({{ sev | severityLabel }})
-          }
-        </mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        @if (recentAlerts().length === 0) {
-          <p class="muted">No alerts to display.</p>
-        } @else {
-          <mat-list>
-            @for (alert of recentAlerts(); track alert.id) {
-              <mat-list-item>
-                <span matListItemTitle>
-                  <a class="alert-link" [routerLink]="['/alerts', alert.id]">
-                    #{{ alert.id }} — {{ alert.attackType }} ({{ alert.ip }})
-                  </a>
-                </span>
-                <span matListItemLine>
-                  {{ alert.severity | severityLabel }} · {{ alert.status }} ·
-                  {{ alert.timestamp | date: 'short' }}
-                </span>
-              </mat-list-item>
+    <div class="duo">
+      <section class="panel">
+        <h2 class="panel-title">Severity mix</h2>
+        <p class="panel-sub">Tap a level to filter the latest alerts below.</p>
+        <div class="mix">
+          <div class="donut" [style.background]="donutBackground()" role="img" aria-label="Alerts by severity">
+            <div class="donut-hole">
+              <strong>{{ totalAlerts() }}</strong>
+              <span>alerts</span>
+            </div>
+          </div>
+          <ul class="legend">
+            @for (bar of severityBars(); track bar.level) {
+              <li>
+                <button
+                  type="button"
+                  class="legend-row"
+                  [attr.aria-pressed]="selectedSeverity() === bar.level"
+                  (click)="toggleSeverity(bar.level)"
+                >
+                  <span class="swatch" [class]="'swatch swatch-' + bar.level"></span>
+                  <span class="legend-name">{{ bar.level | severityLabel }}</span>
+                  <span class="legend-count">{{ bar.count }}</span>
+                  <span class="legend-pct">{{ bar.percent }}%</span>
+                </button>
+              </li>
             }
-          </mat-list>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Top attacking IPs</h2>
+        <p class="panel-sub">Sources behind the most alerts.</p>
+        @if (topIps().length === 0) {
+          <p class="muted empty">No attacking IPs recorded yet.</p>
+        } @else {
+          <ol class="ips">
+            @for (item of topIps(); track item.ip; let i = $index) {
+              <li>
+                <span class="rank">{{ i + 1 }}</span>
+                <span class="ip mono">{{ item.ip }}</span>
+                <span class="ip-bar"><span class="ip-fill" [style.width.%]="item.percent"></span></span>
+                <span class="ip-count">{{ item.count }}</span>
+              </li>
+            }
+          </ol>
         }
-      </mat-card-content>
-    </mat-card>
+      </section>
+    </div>
+
+    <div class="duo">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">
+              Latest alerts
+              @if (selectedSeverity(); as sev) {
+                <span class="filter-note">· {{ sev | severityLabel }} only</span>
+              }
+            </h2>
+            <p class="panel-sub">The five most recent incidents.</p>
+          </div>
+          <a mat-button routerLink="/alerts">See all</a>
+        </div>
+        @if (recentAlerts().length === 0) {
+          <p class="muted empty">No alerts to display.</p>
+        } @else {
+          <ol class="timeline">
+            @for (alert of recentAlerts(); track alert.id) {
+              <li [class]="'sev-' + alert.severity">
+                <a [routerLink]="['/alerts', alert.id]">
+                  <span class="tl-title">{{ alert.attackType }}</span>
+                  <span class="tl-meta">
+                    <span class="mono">{{ alert.ip }}</span> ·
+                    <time [attr.datetime]="alert.timestamp" [title]="alert.timestamp | date: 'medium'">
+                      {{ alert.timestamp | timeAgo }}
+                    </time>
+                  </span>
+                </a>
+                <span [class]="'tag tag--' + alert.severity">{{ alert.severity | severityLabel }}</span>
+              </li>
+            }
+          </ol>
+        }
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Live event feed</h2>
+            <p class="panel-sub">Newest events first.</p>
+          </div>
+          <a mat-button routerLink="/logs">Open stream</a>
+        </div>
+        @if (latestEvents().length === 0) {
+          <p class="muted empty">No events recorded yet.</p>
+        } @else {
+          <ul class="feed">
+            @for (entry of latestEvents(); track entry.id ?? $index) {
+              <li>
+                <span [class]="'tag tag--' + entry.action">{{ entry.action }}</span>
+                <span class="mono feed-ip">{{ entry.ip }}</span>
+                <time class="feed-time" [title]="entry.timestamp | date: 'medium'">
+                  {{ entry.timestamp | timeAgo }}
+                </time>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
   }
 </section>

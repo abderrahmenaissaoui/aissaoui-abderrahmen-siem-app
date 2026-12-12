@@ -270,3 +270,21 @@ Each entry has: a definition, a real-life comparison, how it works here, the old
 - Old-style equivalent: none (without a volume, the data is deleted with the container).
 - Common mistake: Running `docker compose down -v` and being surprised that the data is gone (`-v` deletes volumes).
 - Exam question: Where is the data kept when the backend container is rebuilt? -> In the `siem-data` volume.
+
+## Design tokens (CSS custom properties) / variables CSS (not in the course)
+- Where: frontend/src/styles.css
+- In one sentence: A token is a named value like `--brand` that every component reads, so one change updates the whole app.
+- Real-life comparison: A paint colour code on a shop wall: repaint with the same code and everything matches.
+- How it works here: `:root` defines the light colours, `:root[data-theme='dark']` redefines the same names. Angular Material reads the same names through `--mat-sys-*`.
+- Old-style equivalent: repeating `#d9381e` in every CSS file.
+- Common mistake: writing a colour directly in a component, then it ignores the dark theme.
+- Exam question: How does the dark theme work without touching the components? -> The tokens change; the components only use the token names.
+
+## Computed sort and grouping (signals) / tri et regroupement avec computed
+- Where: frontend/src/app/pages/logs/logs.component.ts
+- In one sentence: `computed()` recalculates a list automatically when the data or a filter changes.
+- Real-life comparison: A spreadsheet formula that re-sorts when you edit a cell.
+- How it works here: `filteredLogs` filters and sorts newest first; `days` groups the visible entries by day.
+- Old-style equivalent: a method called from the template that re-sorts on every change detection.
+- Common mistake: sorting `logs()` in place; `.sort()` changes the array, so copy it first (`[...list]`).
+- Exam question: Why does the log list update when I choose "Oldest first"? -> `sort` is a signal read inside the `computed`.

@@ -1,110 +1,99 @@
-<section class="form-page">
-  <div class="top-bar">
-    <a mat-button [routerLink]="editId() ? ['/alerts', editId()] : ['/alerts']">
-      <mat-icon aria-hidden="true">arrow_back</mat-icon>
-      Back
-    </a>
-  </div>
+<section class="page form-page">
+  <a mat-button class="back" [routerLink]="editId() ? ['/alerts', editId()] : ['/alerts']">
+    <mat-icon aria-hidden="true">arrow_back</mat-icon>
+    Back
+  </a>
 
-  <mat-card appearance="outlined">
-    <mat-card-header>
-      <mat-card-title>{{ editId() ? 'Edit Alert #' + editId() : 'New Alert' }}</mat-card-title>
-    </mat-card-header>
+  <header>
+    <p class="eyebrow">{{ editId() ? 'Edit' : 'Create' }}</p>
+    <h1 class="page-title">{{ editId() ? 'Edit alert #' + editId() : 'New alert' }}</h1>
+    <p class="lede">Describe what you saw. The IP must be a valid IPv4 address.</p>
+  </header>
 
-    <mat-card-content>
-      @if (loading()) {
-        <div class="state-box">
-          <mat-spinner diameter="36" />
-          <p>Loading alert...</p>
-        </div>
-      } @else {
-        @if (serverErrors().length > 0) {
-          <div class="server-errors" role="alert">
-            @for (msg of serverErrors(); track msg) {
-              <p>{{ msg }}</p>
-            }
-          </div>
-        }
-
-        <form [formGroup]="alertForm" (ngSubmit)="onSubmit()" class="alert-form">
-          <mat-form-field appearance="outline">
-            <mat-label>Attack type</mat-label>
-            <mat-select formControlName="attackType">
-              @for (type of attackTypes; track type) {
-                <mat-option [value]="type">{{ type }}</mat-option>
-              }
-            </mat-select>
-            @if (alertForm.controls.attackType.hasError('required')) {
-              <mat-error>Attack type is required.</mat-error>
-            }
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Severity</mat-label>
-            <mat-select formControlName="severity">
-              @for (sev of severities; track sev) {
-                <mat-option [value]="sev">{{ sev }}</mat-option>
-              }
-            </mat-select>
-            @if (alertForm.controls.severity.hasError('required')) {
-              <mat-error>Severity is required.</mat-error>
-            }
-          </mat-form-field>
-
-          @if (editId()) {
-            <mat-form-field appearance="outline">
-              <mat-label>Status</mat-label>
-              <mat-select formControlName="status">
-                @for (st of statuses; track st) {
-                  <mat-option [value]="st">{{ st }}</mat-option>
-                }
-              </mat-select>
-              @if (alertForm.controls.status.hasError('required')) {
-                <mat-error>Status is required.</mat-error>
-              }
-            </mat-form-field>
+  @if (loading()) {
+    <div class="state" role="status">
+      <mat-spinner diameter="36" />
+      <p>Loading alert…</p>
+    </div>
+  } @else {
+    @if (serverErrors().length > 0) {
+      <div class="banner" role="alert">
+        <div>
+          @for (msg of serverErrors(); track msg) {
+            <p>{{ msg }}</p>
           }
+        </div>
+      </div>
+    }
 
-          <mat-form-field appearance="outline">
-            <mat-label>Source IP (IPv4)</mat-label>
-            <input matInput formControlName="ip" placeholder="e.g. 192.168.1.50" />
-            @if (alertForm.controls.ip.hasError('required')) {
-              <mat-error>IP address is required.</mat-error>
-            } @else if (alertForm.controls.ip.hasError('ipAddress')) {
-              <mat-error>Enter a valid IPv4 address (e.g. 45.12.8.9).</mat-error>
+    <form class="panel form" [formGroup]="alertForm" (ngSubmit)="onSubmit()" novalidate>
+      <fieldset class="group">
+        <legend>Attack type</legend>
+        <div class="choices">
+          @for (type of attackTypes; track type) {
+            <label class="choice">
+              <input type="radio" class="sr-only" formControlName="attackType" [value]="type" />
+              <span class="chip card-chip">
+                <mat-icon aria-hidden="true">{{ typeIcons[type] }}</mat-icon>
+                {{ type }}
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Severity</legend>
+        <div class="choices">
+          @for (sev of severities; track sev) {
+            <label class="choice">
+              <input type="radio" class="sr-only" formControlName="severity" [value]="sev" />
+              <span [class]="'chip sev-' + sev">{{ sev | severityLabel }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      @if (editId()) {
+        <fieldset class="group">
+          <legend>Status</legend>
+          <div class="choices">
+            @for (st of statuses; track st) {
+              <label class="choice">
+                <input type="radio" class="sr-only" formControlName="status" [value]="st" />
+                <span class="chip status">{{ st }}</span>
+              </label>
             }
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Description</mat-label>
-            <textarea
-              matInput
-              rows="3"
-              formControlName="description"
-              placeholder="Describe the suspicious activity..."
-            ></textarea>
-            @if (alertForm.controls.description.hasError('required')) {
-              <mat-error>Description is required.</mat-error>
-            } @else if (alertForm.controls.description.hasError('minlength')) {
-              <mat-error>Description must be at least 5 characters.</mat-error>
-            }
-          </mat-form-field>
-
-          <div class="form-actions">
-            <a mat-stroked-button [routerLink]="editId() ? ['/alerts', editId()] : ['/alerts']">
-              Cancel
-            </a>
-            <button
-              mat-flat-button
-              color="primary"
-              type="submit"
-              [disabled]="alertForm.invalid || saving()"
-            >
-              {{ editId() ? 'Save Changes' : 'Create Alert' }}
-            </button>
           </div>
-        </form>
+        </fieldset>
       }
-    </mat-card-content>
-  </mat-card>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Source IP (IPv4)</mat-label>
+        <input matInput formControlName="ip" placeholder="e.g. 192.168.1.50" inputmode="decimal" />
+        @if (alertForm.controls.ip.hasError('required')) {
+          <mat-error>IP address is required.</mat-error>
+        } @else if (alertForm.controls.ip.hasError('ipAddress')) {
+          <mat-error>Enter a valid IPv4 address (e.g. 45.12.8.9).</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="4" formControlName="description" placeholder="What happened? Which account or URL was targeted?"></textarea>
+        @if (alertForm.controls.description.hasError('required')) {
+          <mat-error>Description is required.</mat-error>
+        } @else if (alertForm.controls.description.hasError('minlength')) {
+          <mat-error>Description must be at least 5 characters.</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="form-actions">
+        <a mat-stroked-button [routerLink]="editId() ? ['/alerts', editId()] : ['/alerts']">Cancel</a>
+        <button mat-flat-button type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : editId() ? 'Save changes' : 'Create alert' }}
+        </button>
+      </div>
+    </form>
+  }
 </section>

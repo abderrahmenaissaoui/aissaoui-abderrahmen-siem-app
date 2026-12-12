@@ -1,53 +1,106 @@
-.alert-card {
-  margin-bottom: 12px;
+:host {
+  display: block;
 }
 
-.alert-header {
+.card {
+  --s: var(--violet);
+  position: relative;
   display: flex;
   align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px 18px 24px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--s);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+}
+
+.sev-critical { --s: var(--sev-critical); }
+.sev-high { --s: var(--sev-high); }
+.sev-medium { --s: var(--sev-medium); }
+.sev-low { --s: var(--sev-low); }
+
+.type-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--s) 15%, transparent);
+  color: var(--s);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
-.spacer {
-  flex: 1 1 auto;
+.title {
+  margin: 0 6px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
-.alert-body {
-  padding-top: 8px;
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-2);
 }
 
-.severity-chip.severity-low {
-  --mdc-chip-elevated-container-color: #e0f2fe;
-  --mdc-chip-label-text-color: #0369a1;
+.id {
+  font-weight: 700;
+  color: var(--text);
 }
 
-.severity-chip.severity-medium {
-  --mdc-chip-elevated-container-color: #fef3c7;
-  --mdc-chip-label-text-color: #b45309;
+.desc {
+  margin: 8px 0 0;
+  color: var(--text);
 }
 
-.severity-chip.severity-high {
-  --mdc-chip-elevated-container-color: #ffedd5;
-  --mdc-chip-label-text-color: #c2410c;
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
 }
 
-.severity-chip.severity-critical {
-  --mdc-chip-elevated-container-color: #fee2e2;
-  --mdc-chip-label-text-color: #b91c1c;
+.danger {
+  --mat-icon-button-icon-color: var(--sev-critical-ink);
 }
 
-.status-chip.status-open {
-  --mdc-chip-elevated-container-color: #f1f5f9;
-  --mdc-chip-label-text-color: #334155;
-}
+@media (max-width: 640px) {
+  .card {
+    flex-wrap: wrap;
+  }
 
-.status-chip.status-investigating {
-  --mdc-chip-elevated-container-color: #ede9fe;
-  --mdc-chip-label-text-color: #6d28d9;
-}
-
-.status-chip.status-resolved {
-  --mdc-chip-elevated-container-color: #dcfce7;
-  --mdc-chip-label-text-color: #15803d;
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }

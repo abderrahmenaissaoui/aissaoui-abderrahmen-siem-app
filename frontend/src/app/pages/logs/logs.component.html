@@ -1,19 +1,24 @@
-<section class="logs-page">
-  <header>
-    <h2>Log Entries</h2>
-    <p class="subtitle">Inspect server events, filter by action or IP, and record new log entries.</p>
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Event stream</p>
+      <h1 class="page-title">Log entries</h1>
+      <p class="lede">Server events, newest first. Filter by action or IP, or record a new event.</p>
+    </div>
+    <button mat-flat-button type="button" [attr.aria-expanded]="showForm()" (click)="toggleForm()">
+      <mat-icon aria-hidden="true">{{ showForm() ? 'close' : 'add' }}</mat-icon>
+      {{ showForm() ? 'Close' : 'Record event' }}
+    </button>
   </header>
 
-  <mat-card appearance="outlined">
-    <mat-card-header>
-      <mat-card-title>Add Log Entry</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
+  @if (showForm()) {
+    <section class="panel add-panel" aria-label="Record a new event">
+      <h2 class="panel-title">Record a new event</h2>
       @if (submitError()) {
-        <p class="error-banner" role="alert">{{ submitError() }}</p>
+        <p class="banner" role="alert">{{ submitError() }}</p>
       }
 
-      <form [formGroup]="logForm" (ngSubmit)="onAddLog()" class="add-log-form">
+      <form [formGroup]="logForm" (ngSubmit)="onAddLog()" class="add-form" novalidate>
         <mat-form-field appearance="outline">
           <mat-label>Action</mat-label>
           <mat-select formControlName="action">
@@ -35,101 +40,123 @@
 
         <mat-form-field appearance="outline">
           <mat-label>Username</mat-label>
-          <input matInput formControlName="username" placeholder="Required for login actions" />
+          <input matInput formControlName="username" placeholder="Needed for login actions" />
         </mat-form-field>
 
         <mat-form-field appearance="outline">
           <mat-label>URL</mat-label>
-          <input matInput formControlName="url" placeholder="Required for REQUEST" />
+          <input matInput formControlName="url" placeholder="Needed for REQUEST" />
         </mat-form-field>
 
-        <button
-          mat-flat-button
-          color="primary"
-          type="submit"
-          [disabled]="logForm.invalid || saving()"
-        >
-          Add Entry
+        <button mat-flat-button type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : 'Add to stream' }}
         </button>
       </form>
 
       @if (logForm.hasError('usernameRequired') && (logForm.touched || logForm.dirty)) {
-        <p class="validation-hint" role="alert">
-          Username is required for LOGIN_SUCCESS and LOGIN_FAILED.
-        </p>
+        <p class="hint" role="alert">Username is required for LOGIN_SUCCESS and LOGIN_FAILED.</p>
       }
       @if (logForm.hasError('urlRequired') && (logForm.touched || logForm.dirty)) {
-        <p class="validation-hint" role="alert">
-          URL is required for REQUEST entries.
-        </p>
+        <p class="hint" role="alert">URL is required for REQUEST entries.</p>
       }
-    </mat-card-content>
-  </mat-card>
+    </section>
+  }
 
-  <div class="filters-bar">
-    <mat-form-field appearance="outline" class="filter-field">
-      <mat-label>Filter by Action</mat-label>
-      <mat-select [(ngModel)]="actionFilter">
-        <mat-option value="">All actions</mat-option>
-        @for (act of actions; track act) {
-          <mat-option [value]="act">{{ act }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
+  <div class="toolbar">
+    <div class="segmented" role="group" aria-label="Filter by action">
+      <button type="button" [attr.aria-pressed]="actionFilter() === ''" (click)="actionFilter.set('')">All</button>
+      @for (act of actions; track act) {
+        <button type="button" [attr.aria-pressed]="actionFilter() === act" (click)="actionFilter.set(act)">
+          {{ act }}
+        </button>
+      }
+    </div>
 
-    <mat-form-field appearance="outline" class="filter-field">
-      <mat-label>Filter by IP</mat-label>
-      <input matInput type="text" [(ngModel)]="ipFilter" placeholder="e.g. 45.12.8.9" />
-    </mat-form-field>
+    <label class="field-search">
+      <mat-icon aria-hidden="true">search</mat-icon>
+      <span class="sr-only">Filter by IP</span>
+      <input type="search" [(ngModel)]="ipFilter" placeholder="Filter by IP…" />
+    </label>
 
-    <button mat-stroked-button type="button" (click)="clearFilters()">Reset</button>
+    <label>
+      <span class="sr-only">Sort order</span>
+      <select class="select-pill" [(ngModel)]="sort">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+    </label>
+
+    @if (hasFilters()) {
+      <button mat-button type="button" (click)="clearFilters()">Clear filters</button>
+    }
   </div>
 
-  @if (logService.loading()) {
-    <div class="state-box">
+  @if (logService.loading() && logService.logs().length === 0) {
+    <div class="state" role="status">
       <mat-spinner diameter="36" />
-      <p>Loading log entries...</p>
+      <p>Loading log entries…</p>
     </div>
   } @else if (logService.error()) {
-    <div class="state-box error-box">
+    <div class="state state--error" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <strong>We could not load the events</strong>
       <p>{{ logService.error() }}</p>
-      <button mat-stroked-button color="primary" type="button" (click)="logService.loadLogs()">
-        Retry
-      </button>
+      <button mat-flat-button type="button" (click)="logService.loadLogs()">Try again</button>
     </div>
   } @else if (filteredLogs().length === 0) {
-    <div class="state-box">
-      <p>No log entries match the current filters.</p>
+    <div class="state">
+      <mat-icon aria-hidden="true">{{ hasFilters() ? 'search_off' : 'inbox' }}</mat-icon>
+      <strong>{{ hasFilters() ? 'No events match these filters' : 'No events recorded yet' }}</strong>
+      <p>{{ hasFilters() ? 'Try another action or IP.' : 'Record an event or import logs in the analyzer.' }}</p>
     </div>
   } @else {
-    <p class="results-count">Showing {{ filteredLogs().length }} log entry(ies)</p>
-    <div class="logs-list">
-      @for (entry of filteredLogs(); track entry.id ?? $index) {
-        <mat-card appearance="outlined" class="log-row">
-          <div class="log-main">
-            <mat-chip highlighted>{{ entry.action }}</mat-chip>
-            <span class="log-ip">{{ entry.ip }}</span>
-            <span class="log-time">{{ entry.timestamp | date: 'short' }}</span>
-            @if (entry.username) {
-              <span class="log-detail">user: <strong>{{ entry.username }}</strong></span>
-            }
-            @if (entry.url) {
-              <span class="log-detail">url: <code>{{ entry.url }}</code></span>
-            }
-          </div>
-          @if (authService.isAdmin()) {
-            <button
-              mat-icon-button
-              color="warn"
-              type="button"
-              aria-label="Delete log entry"
-              (click)="confirmDelete(entry.id)"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
+    <p class="results" aria-live="polite">
+      Showing <strong>{{ visibleLogs().length }}</strong> of {{ filteredLogs().length }} events
+    </p>
+
+    @for (day of days(); track day.key) {
+      <section class="day" [attr.aria-label]="(day.first.timestamp | date: 'fullDate') ?? ''">
+        <h2 class="day-title">{{ day.first.timestamp | date: 'EEEE, d MMMM y' }}</h2>
+        <ul class="stream">
+          @for (entry of day.entries; track entry.id ?? $index) {
+            <li class="event" [class.fresh]="isFresh(entry)">
+              <time class="time mono" [attr.datetime]="entry.timestamp">{{ entry.timestamp | date: 'HH:mm:ss' }}</time>
+              <span [class]="'tag tag--' + entry.action">{{ entry.action }}</span>
+              <span class="ip mono">{{ entry.ip }}</span>
+              <span class="details">
+                @if (entry.username) {
+                  <span>user <strong>{{ entry.username }}</strong></span>
+                }
+                @if (entry.url) {
+                  <code class="url">{{ entry.url }}</code>
+                }
+              </span>
+              @if (isFresh(entry)) {
+                <span class="new-badge">NEW</span>
+              }
+              @if (authService.isAdmin()) {
+                <button
+                  mat-icon-button
+                  type="button"
+                  class="del"
+                  [attr.aria-label]="'Delete log entry ' + entry.id"
+                  (click)="confirmDelete(entry.id)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              }
+            </li>
           }
-        </mat-card>
-      }
-    </div>
+        </ul>
+      </section>
+    }
+
+    @if (remaining() > 0) {
+      <div class="more">
+        <button mat-stroked-button type="button" (click)="showMore()">
+          Show {{ remaining() > 30 ? 30 : remaining() }} more ({{ remaining() }} left)
+        </button>
+      </div>
+    }
   }
 </section>

@@ -1,129 +1,114 @@
-<section class="detail-page">
-  <div class="top-bar">
-    <a mat-button routerLink="/alerts">
-      <mat-icon aria-hidden="true">arrow_back</mat-icon>
-      Back to Alerts
-    </a>
-  </div>
+<section class="page">
+  <a mat-button class="back" routerLink="/alerts">
+    <mat-icon aria-hidden="true">arrow_back</mat-icon>
+    All alerts
+  </a>
 
   @if (loading()) {
-    <div class="state-box">
+    <div class="state" role="status">
       <mat-spinner diameter="36" />
-      <p>Loading alert details...</p>
+      <p>Loading alert details…</p>
     </div>
   } @else if (notFound()) {
-    <mat-card class="state-box" appearance="outlined">
-      <h2>Alert Not Found</h2>
-      <p>No alert exists with that ID.</p>
-      <a mat-flat-button color="primary" routerLink="/alerts">Return to Alerts</a>
-    </mat-card>
+    <div class="state">
+      <mat-icon aria-hidden="true">search_off</mat-icon>
+      <strong>Alert not found</strong>
+      <p>No alert exists with that ID. It may have been deleted.</p>
+      <a mat-flat-button routerLink="/alerts">Back to alerts</a>
+    </div>
   } @else if (alert(); as current) {
     @if (error()) {
-      <p class="error-banner">{{ error() }}</p>
+      <p class="banner" role="alert">{{ error() }}</p>
     }
 
-    <mat-card appearance="outlined">
-      <mat-card-header class="detail-header">
-        <mat-card-title>Alert #{{ current.id }} — {{ current.attackType }}</mat-card-title>
-        <mat-card-subtitle>{{ current.timestamp | date: 'medium' }}</mat-card-subtitle>
-        <span class="spacer"></span>
-        <mat-chip-set>
-          <mat-chip highlighted>{{ current.severity | severityLabel }}</mat-chip>
-          <mat-chip>{{ current.status }}</mat-chip>
-        </mat-chip-set>
-      </mat-card-header>
-
-      <mat-card-content class="detail-grid">
-        <div><strong>Source IP:</strong> {{ current.ip }}</div>
-        <div><strong>Severity:</strong> {{ current.severity | severityLabel }}</div>
-        <div><strong>Status:</strong> {{ current.status }}</div>
-        <div><strong>Timestamp:</strong> {{ current.timestamp | date: 'medium' }}</div>
-        <div class="full-row">
-          <strong>Description:</strong>
-          <p>{{ current.description }}</p>
+    <header [class]="'hero sev-' + current.severity">
+      <div class="hero-main">
+        <p class="eyebrow">Alert #{{ current.id }}</p>
+        <h1 class="page-title">{{ current.attackType }}</h1>
+        <div class="row tags">
+          <span [class]="'tag tag--' + current.severity">{{ current.severity | severityLabel }}</span>
+          <span [class]="'tag tag--' + current.status">{{ current.status }}</span>
         </div>
-      </mat-card-content>
+        <p class="desc">{{ current.description }}</p>
+      </div>
 
-      <mat-card-actions class="detail-actions">
+      <dl class="facts">
+        <div>
+          <dt>Source IP</dt>
+          <dd class="mono">{{ current.ip }}</dd>
+        </div>
+        <div>
+          <dt>Detected</dt>
+          <dd>
+            {{ current.timestamp | date: 'medium' }}
+            <span class="ago">{{ current.timestamp | timeAgo }}</span>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="panel" aria-labelledby="progress-title">
+      <h2 class="panel-title" id="progress-title">Progress</h2>
+      <ol class="stepper">
+        @for (step of steps; track step.status; let i = $index) {
+          <li [class.done]="i < stepIndex()" [class.current]="i === stepIndex()" [attr.aria-current]="i === stepIndex() ? 'step' : null">
+            <span class="dot"><mat-icon aria-hidden="true">{{ i < stepIndex() ? 'check' : step.icon }}</mat-icon></span>
+            <span class="step-label">{{ step.label }}</span>
+          </li>
+        }
+      </ol>
+
+      <div class="actions">
         @if (nextStatus(); as target) {
-          <button
-            mat-flat-button
-            color="primary"
-            type="button"
-            [disabled]="saving()"
-            (click)="advanceStatus()"
-          >
-            @if (target === 'investigating') {
-              Start Investigating
-            } @else {
-              Mark Resolved
-            }
+          <button mat-flat-button type="button" [disabled]="saving()" (click)="advanceStatus()">
+            <mat-icon aria-hidden="true">{{ target === 'investigating' ? 'play_arrow' : 'task_alt' }}</mat-icon>
+            {{ target === 'investigating' ? 'Start investigating' : 'Mark as resolved' }}
           </button>
+        } @else {
+          <p class="done-note"><mat-icon aria-hidden="true">celebration</mat-icon> This alert is resolved.</p>
         }
         <a mat-stroked-button [routerLink]="['/alerts', current.id, 'edit']">
           <mat-icon aria-hidden="true">edit</mat-icon>
           Edit
         </a>
         @if (authService.isAdmin()) {
-          <button
-            mat-stroked-button
-            color="warn"
-            type="button"
-            [disabled]="saving()"
-            (click)="confirmDelete()"
-          >
+          <button mat-button type="button" class="danger" [disabled]="saving()" (click)="confirmDelete()">
             <mat-icon aria-hidden="true">delete</mat-icon>
             Delete
           </button>
         }
-      </mat-card-actions>
-    </mat-card>
+      </div>
+    </section>
 
-    <mat-card appearance="outlined">
-      <mat-card-header>
-        <mat-card-title>Investigation Notes ({{ current.notes.length }})</mat-card-title>
-      </mat-card-header>
+    <section class="panel" aria-labelledby="notes-title">
+      <h2 class="panel-title" id="notes-title">Investigation notes ({{ current.notes.length }})</h2>
 
-      <mat-card-content>
-        @if (current.notes.length === 0) {
-          <p class="muted">No investigation notes yet.</p>
-        } @else {
-          <mat-list>
-            @for (note of current.notes; track $index) {
-              <mat-list-item>
-                <mat-icon matListItemIcon aria-hidden="true">notes</mat-icon>
-                <span matListItemTitle>{{ $index + 1 }}. {{ note }}</span>
-              </mat-list-item>
-            }
-          </mat-list>
-        }
+      @if (current.notes.length === 0) {
+        <p class="muted empty">No notes yet. Write what you found, so the next analyst can pick it up.</p>
+      } @else {
+        <ol class="notes">
+          @for (note of current.notes; track $index) {
+            <li>
+              <span class="note-n">{{ $index + 1 }}</span>
+              <p>{{ note }}</p>
+            </li>
+          }
+        </ol>
+      }
 
-        <form [formGroup]="noteForm" (ngSubmit)="submitNote()" class="note-form">
-          <mat-form-field appearance="outline" class="note-field">
-            <mat-label>Add investigation note</mat-label>
-            <input
-              matInput
-              formControlName="note"
-              placeholder="Write at least 3 characters..."
-            />
-            @if (noteForm.controls.note.hasError('required') && noteForm.controls.note.touched) {
-              <mat-error>Note is required.</mat-error>
-            }
-            @if (noteForm.controls.note.hasError('minlength') && noteForm.controls.note.touched) {
-              <mat-error>Note must be at least 3 characters.</mat-error>
-            }
-          </mat-form-field>
-
-          <button
-            mat-flat-button
-            color="primary"
-            type="submit"
-            [disabled]="noteForm.invalid || saving()"
-          >
-            Add Note
-          </button>
-        </form>
-      </mat-card-content>
-    </mat-card>
+      <form [formGroup]="noteForm" (ngSubmit)="submitNote()" class="note-form" novalidate>
+        <mat-form-field appearance="outline" class="note-field">
+          <mat-label>Add an investigation note</mat-label>
+          <textarea matInput rows="2" formControlName="note" placeholder="At least 3 characters…"></textarea>
+          @if (noteForm.controls.note.hasError('required') && noteForm.controls.note.touched) {
+            <mat-error>Note is required.</mat-error>
+          }
+          @if (noteForm.controls.note.hasError('minlength') && noteForm.controls.note.touched) {
+            <mat-error>Note must be at least 3 characters.</mat-error>
+          }
+        </mat-form-field>
+        <button mat-flat-button type="submit" [disabled]="noteForm.invalid || saving()">Add note</button>
+      </form>
+    </section>
   }
 </section>

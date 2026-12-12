@@ -1,0 +1,44 @@
+.dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px 0;
+}
+
+.dialog-head h2 {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.dialog-head h2::before {
+  display: none;
+}
+
+.warn-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--sev-critical) 14%, transparent);
+  color: var(--sev-critical);
+}
+
+.message {
+  margin: 8px 0 4px;
+  color: var(--text);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+.danger-btn {
+  --mat-button-filled-container-color: var(--sev-critical);
+  --mat-button-filled-label-text-color: #fff;
+}

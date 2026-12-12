@@ -1,18 +1,22 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { AuthService } from '../../services/auth.service';
 
+interface IDemoAccount {
+  username: string;
+  password: string;
+  role: string;
+}
+
 @Component({
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
-    MatCardModule,
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
@@ -21,7 +25,7 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './login.component.css',
   templateUrl: './login.component.html',
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -29,11 +33,33 @@ export class LoginComponent {
 
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
+  readonly showPassword = signal(false);
+
+  readonly demoAccounts: IDemoAccount[] = [
+    { username: 'admin', password: 'admin123', role: 'Full access' },
+    { username: 'analyst', password: 'analyst123', role: 'Investigate alerts' },
+  ];
 
   readonly loginForm = this.fb.nonNullable.group({
     username: ['', [Validators.required]],
     password: ['', [Validators.required]],
   });
+
+  ngOnInit(): void {
+    // Already signed in? Nothing to do here: go straight to the app.
+    if (this.authService.isLoggedIn()) {
+      this.router.navigateByUrl('/dashboard');
+    }
+  }
+
+  useAccount(account: IDemoAccount): void {
+    this.loginForm.setValue({ username: account.username, password: account.password });
+    this.error.set(null);
+  }
+
+  togglePassword(): void {
+    this.showPassword.update((visible) => !visible);
+  }
 
   onSubmit(): void {
     if (this.loginForm.invalid) {
@@ -53,7 +79,11 @@ export class LoginComponent {
       },
       error: (err) => {
         this.loading.set(false);
-        this.error.set(err?.error?.error || 'Invalid username or password.');
+        this.error.set(
+          err?.status === 0
+            ? 'Cannot reach the server. Check that the API is running.'
+            : err?.error?.error || 'Invalid username or password.'
+        );
       },
     });
   }

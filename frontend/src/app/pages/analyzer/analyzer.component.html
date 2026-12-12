@@ -1,107 +1,111 @@
-<section class="analyzer-page">
+<section class="page">
   <header>
-    <h2>Log Analyzer</h2>
-    <p class="subtitle">Paste raw server log lines to import them, then run the detection engine.</p>
+    <p class="eyebrow">Detection</p>
+    <h1 class="page-title">Log analyzer</h1>
+    <p class="lede">Paste raw server log lines, import them, then let the detection rules look for attacks.</p>
   </header>
 
   @if (error()) {
-    <p class="error-banner" role="alert">{{ error() }}</p>
+    <p class="banner" role="alert">{{ error() }}</p>
   }
 
-  <mat-card appearance="outlined">
-    <mat-card-header>
-      <mat-card-title>1. Paste & Import Log Lines</mat-card-title>
-    </mat-card-header>
-    <mat-card-content class="card-body">
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Raw log lines</mat-label>
-        <textarea
-          matInput
-          rows="7"
-          [(ngModel)]="rawLines"
-          placeholder="2026-10-24 10:01:03 LOGIN_FAILED user=admin ip=45.12.8.9"
-        ></textarea>
-      </mat-form-field>
+  <section class="panel step">
+    <div class="step-head">
+      <span class="num">1</span>
+      <div>
+        <h2 class="panel-title">Paste and import log lines</h2>
+        <p class="panel-sub">One event per line: date, time, action, then user=, url= and ip=.</p>
+      </div>
+    </div>
 
-      <div class="actions">
-        <button
-          mat-flat-button
-          color="primary"
-          type="button"
-          [disabled]="importing()"
-          (click)="onImport()"
-        >
-          <mat-icon aria-hidden="true">upload</mat-icon>
-          Import
-        </button>
+    <label class="sr-only" for="raw-lines">Raw log lines</label>
+    <textarea
+      id="raw-lines"
+      class="terminal"
+      rows="8"
+      spellcheck="false"
+      [(ngModel)]="rawLines"
+      placeholder="2026-10-24 10:01:03 LOGIN_FAILED user=admin ip=45.12.8.9"
+    ></textarea>
+    <p class="hint">
+      {{ lineCount() }} line(s) ready. Importing the same lines twice adds them twice.
+    </p>
 
-        <button
-          mat-flat-button
-          color="accent"
-          type="button"
-          [disabled]="analyzing()"
-          (click)="onRunAnalysis()"
-        >
-          <mat-icon aria-hidden="true">play_arrow</mat-icon>
-          Run analysis
-        </button>
+    <div class="row">
+      <button mat-flat-button type="button" [disabled]="importing() || lineCount() === 0" (click)="onImport()">
+        <mat-icon aria-hidden="true">upload</mat-icon>
+        Import lines
+      </button>
+      <button mat-stroked-button type="button" (click)="loadSample()">Load sample</button>
+      <button mat-button type="button" [disabled]="rawLines() === ''" (click)="clear()">Clear</button>
+      @if (importing()) {
+        <span class="busy"><mat-spinner diameter="22" /> Importing…</span>
+      }
+    </div>
+
+    @if (importResult(); as imp) {
+      <div class="result" role="status">
+        <p>
+          <strong>{{ imp.imported.length }}</strong> imported ·
+          <strong>{{ imp.rejected.length }}</strong> rejected
+        </p>
+        @if (imp.rejected.length > 0) {
+          <ul class="rejected">
+            @for (item of imp.rejected; track $index) {
+              <li>
+                <code>{{ item.line }}</code>
+                <span>{{ item.reason }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="panel step" [class.ready]="importResult() !== null">
+    <div class="step-head">
+      <span class="num">2</span>
+      <div>
+        <h2 class="panel-title">Run the detection rules</h2>
+        <p class="panel-sub">Scans every stored event, not only the lines you just imported.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <button mat-flat-button type="button" [disabled]="analyzing()" (click)="onRunAnalysis()">
+        <mat-icon aria-hidden="true">radar</mat-icon>
+        Run analysis
+      </button>
+      @if (analyzing()) {
+        <span class="busy"><mat-spinner diameter="22" /> Running the rules…</span>
+      }
+    </div>
+
+    @if (analysisResult(); as res) {
+      <div class="verdict" [class.clear]="res.totalCreated === 0" role="status">
+        <mat-icon aria-hidden="true">{{ res.totalCreated === 0 ? 'verified_user' : 'crisis_alert' }}</mat-icon>
+        <div>
+          <strong>
+            {{ res.totalCreated === 0 ? 'No new threats found' : res.totalCreated + ' new alert(s) created' }}
+          </strong>
+          <p>
+            {{ res.totalCreated === 0 ? 'Every suspicious pattern is already covered by an existing alert.' : 'They are waiting in the alert queue.' }}
+          </p>
+        </div>
+        <a mat-stroked-button routerLink="/alerts">View alerts</a>
       </div>
 
-      @if (importing() || analyzing()) {
-        <div class="spinner-row">
-          <mat-spinner diameter="24" />
-          <span>{{ importing() ? 'Importing logs...' : 'Running detection rules...' }}</span>
-        </div>
-      }
-    </mat-card-content>
-  </mat-card>
-
-  @if (importResult(); as imp) {
-    <mat-card appearance="outlined">
-      <mat-card-header>
-        <mat-card-title>Import Summary</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>
-          <strong>Imported:</strong> {{ imp.imported.length }} line(s) ·
-          <strong>Rejected:</strong> {{ imp.rejected.length }} line(s)
-        </p>
-
-        @if (imp.rejected.length > 0) {
-          <h4>Rejected lines</h4>
-          <mat-list>
-            @for (item of imp.rejected; track $index) {
-              <mat-list-item>
-                <span matListItemTitle><code>{{ item.line }}</code></span>
-                <span matListItemLine>{{ item.reason }}</span>
-              </mat-list-item>
-            }
-          </mat-list>
+      <ul class="rules">
+        @for (rule of rules(); track rule.name) {
+          <li [class.hit]="rule.count > 0">
+            <mat-icon aria-hidden="true">{{ rule.icon }}</mat-icon>
+            <span class="rule-name">{{ rule.name }}</span>
+            <span class="rule-hint">{{ rule.hint }}</span>
+            <strong class="rule-count">{{ rule.count }}</strong>
+          </li>
         }
-      </mat-card-content>
-    </mat-card>
-  }
-
-  @if (analysisResult(); as res) {
-    <mat-card appearance="outlined">
-      <mat-card-header>
-        <mat-card-title>Detection Results</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p><strong>Total alerts created:</strong> {{ res.totalCreated }}</p>
-        <mat-list>
-          <mat-list-item>
-            <span matListItemTitle>Brute Force rule: {{ res.byRule.bruteForce }} alert(s)</span>
-          </mat-list-item>
-          <mat-list-item>
-            <span matListItemTitle>SQL Injection rule: {{ res.byRule.sqlInjection }} alert(s)</span>
-          </mat-list-item>
-          <mat-list-item>
-            <span matListItemTitle>Suspicious Login rule: {{ res.byRule.suspiciousLogin }} alert(s)</span>
-          </mat-list-item>
-        </mat-list>
-        <a mat-stroked-button color="primary" routerLink="/alerts">View Alerts List</a>
-      </mat-card-content>
-    </mat-card>
-  }
+      </ul>
+    }
+  </section>
 </section>

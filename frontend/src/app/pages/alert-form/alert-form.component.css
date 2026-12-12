@@ -1,41 +1,84 @@
 .form-page {
-  max-width: 680px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  max-width: 720px;
 }
 
-.alert-form {
+.back {
+  align-self: flex-start;
+  margin-left: -8px;
+}
+
+.form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 12px;
+  gap: 8px;
+  padding: 28px;
 }
+
+.group {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  --c: var(--violet);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  font-weight: 650;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--c);
+}
+
+.card-chip {
+  padding: 14px 20px;
+  border-radius: 18px;
+}
+
+input:checked + .chip {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent);
+}
+
+input:focus-visible + .chip {
+  box-shadow: var(--focus);
+}
+
+.sev-low { --c: var(--sev-low); }
+.sev-medium { --c: var(--sev-medium); }
+.sev-high { --c: var(--sev-high); }
+.sev-critical { --c: var(--sev-critical); }
 
 .form-actions {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 8px;
-}
-
-.server-errors {
-  background: #fee2e2;
-  color: #b91c1c;
-  padding: 12px 16px;
-  border-radius: 6px;
-  margin-top: 12px;
-}
-
-.server-errors p {
-  margin: 4px 0;
-}
-
-.state-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 24px 0;
+  margin-top: 4px;
 }

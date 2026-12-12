@@ -1,20 +1,33 @@
-<section class="login-page">
-  <mat-card appearance="outlined" class="login-card">
-    <mat-card-header>
-      <mat-icon mat-card-avatar aria-hidden="true">lock</mat-icon>
-      <mat-card-title>Mini SIEM Login</mat-card-title>
-      <mat-card-subtitle>Sign in to manage alerts and security logs</mat-card-subtitle>
-    </mat-card-header>
+<section class="login">
+  <div class="art" aria-hidden="true">
+    <div class="rings">
+      <span></span><span></span><span></span>
+      <i class="beam"></i>
+      <b class="ping p1"></b><b class="ping p2"></b><b class="ping p3"></b>
+    </div>
+    <div class="art-copy">
+      <p class="eyebrow-light">Mini SIEM</p>
+      <h2>Every signal.<br />One watchtower.</h2>
+      <p>Spot brute force, SQL injection and odd logins, then follow each alert until it is resolved.</p>
+    </div>
+  </div>
 
-    <mat-card-content>
+  <div class="form-side">
+    <div class="card">
+      <p class="eyebrow">Welcome back</p>
+      <h1 class="title">Sign in to the watchtower</h1>
+
       @if (error()) {
-        <p class="error-banner" role="alert">{{ error() }}</p>
+        <p class="banner" role="alert">
+          <mat-icon aria-hidden="true">error</mat-icon>
+          <span>{{ error() }}</span>
+        </p>
       }
 
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form" novalidate>
         <mat-form-field appearance="outline">
           <mat-label>Username</mat-label>
-          <input matInput formControlName="username" autocomplete="username" />
+          <input matInput formControlName="username" autocomplete="username" autofocus />
           @if (loginForm.controls.username.hasError('required')) {
             <mat-error>Username is required.</mat-error>
           }
@@ -24,30 +37,44 @@
           <mat-label>Password</mat-label>
           <input
             matInput
-            type="password"
+            [type]="showPassword() ? 'text' : 'password'"
             formControlName="password"
             autocomplete="current-password"
           />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="showPassword()"
+            (click)="togglePassword()"
+          >
+            <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
           @if (loginForm.controls.password.hasError('required')) {
             <mat-error>Password is required.</mat-error>
           }
         </mat-form-field>
 
-        <button
-          mat-flat-button
-          color="primary"
-          type="submit"
-          [disabled]="loginForm.invalid || loading()"
-        >
-          {{ loading() ? 'Signing in...' : 'Sign In' }}
+        <button mat-flat-button class="submit" type="submit" [disabled]="loading()">
+          {{ loading() ? 'Signing in…' : 'Sign in' }}
+          @if (!loading()) {
+            <mat-icon iconPositionEnd aria-hidden="true">arrow_forward</mat-icon>
+          }
         </button>
       </form>
 
-      <div class="demo-box">
-        <strong>Demo accounts:</strong>
-        <span><code>admin</code> / <code>admin123</code> (admin)</span>
-        <span><code>analyst</code> / <code>analyst123</code> (analyst)</span>
+      <div class="demo">
+        <p class="demo-title">Demo accounts: tap one to fill the form</p>
+        <div class="demo-grid">
+          @for (account of demoAccounts; track account.username) {
+            <button type="button" class="demo-btn" (click)="useAccount(account)">
+              <span class="demo-name">{{ account.username }}</span>
+              <span class="demo-role">{{ account.role }}</span>
+            </button>
+          }
+        </div>
       </div>
-    </mat-card-content>
-  </mat-card>
+    </div>
+  </div>
 </section>
