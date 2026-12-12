@@ -1,5 +1,5 @@
 const express = require('express');
-const { seedUsers, toPublicUser } = require('../data/seed-users');
+const userRepository = require('../repositories/user.repository');
 const { requireAuth, requireRole } = require('../middleware/auth.middleware');
 
 const router = express.Router();
@@ -20,7 +20,7 @@ const router = express.Router();
  *         description: Admin role required.
  */
 router.get('/', requireAuth, requireRole('admin'), (req, res) => {
-  return res.json(seedUsers.map(toPublicUser));
+  return res.json(userRepository.findAll().map(userRepository.toPublicUser));
 });
 
 module.exports = router;

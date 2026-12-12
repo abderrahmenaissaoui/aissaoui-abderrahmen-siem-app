@@ -1,4 +1,3 @@
-@'
 # DECISIONS (append only, newest at the bottom)
 
 | # | Decision | Why |
@@ -23,4 +22,10 @@
 | 16 | Auth crypto with Node built-in `crypto` (`scryptSync` + HS256 JWT) (2026-12-12) | Works offline without extra `npm install` while still hashing passwords and signing standard JWTs |
 | 17 | Store JWT and user in `sessionStorage` (2026-12-12) | Survives page refresh in the same tab and clears automatically when the tab closes (safer than `localStorage`, more convenient than memory-only) |
 | 18 | Enable `AUTH_REQUIRED=true` by default (2026-12-12) | Secures `/api/users` and `DELETE` endpoints by default once login, guards, and interceptors are active |
-'@ | Set-Content docs\DECISIONS.md -Encoding utf8
+| 19 | Database: SQLite through Node's built-in `node:sqlite` module, not PostgreSQL (2026-12-12) | No new npm package and no native build, so `npm ci` and the Docker build stay simple. SQLite is one file, so no extra compose service to start. It is synchronous like the old in-memory code, so routes, analyzer and stats did not change. PostgreSQL would need async rewrites and a third container |
+| 20 | Data lives in a named Docker volume `siem-data` mounted on `/data` (DB_PATH=/data/siem.db) (2026-12-12) | Data survives `docker compose up/down` and rebuilds. `docker compose down -v` is the deliberate reset |
+| 21 | Notes stored in their own table `alert_notes` (ON DELETE CASCADE), users in table `users` (2026-12-12) | An alert has many notes, so a second table is the normal relational design. Users moved to the database too, so nothing important stays in memory |
+| 22 | Demo data inserted only when a table is empty (`src/db/seed.js`) (2026-12-12) | Restarting never duplicates or erases real data; a fresh volume still starts with the 12+ seeded alerts |
+| 23 | SQL always uses `?` placeholders; CHECK constraints repeat the allowed values (2026-12-12) | User input never becomes SQL text (SQL injection protection, fitting for a security app), and the database refuses invalid values even if the API is bypassed |
+| 24 | Backend container runs as the non-root `node` user, with a healthcheck; frontend waits for it (2026-12-12) | Least privilege, and the app only opens once the API answers `/api/health` |
+| 25 | Tests use `DB_PATH=:memory:` through `tests/setup.js` (2026-12-12) | Tests never touch the real database file and stay fast |
